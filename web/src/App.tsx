@@ -23,8 +23,11 @@ export function App() {
   );
   const [report, setReport] = useState<BacktestReport>(DEMO_BACKTEST);
   const [isLiveData, setIsLiveData] = useState(false);
+  const [isTriggering, setIsTriggering] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [selectedRunner, setSelectedRunner] = useState<RunnerPrediction | null>(null);
+
+  const workerUrl = (import.meta.env.VITE_WORKER_URL as string | undefined)?.replace(/\/$/, "");
 
   const parseMeetingJson = (json: unknown): LiveMeetingPayload | null => {
     const obj = json as Record<string, unknown>;
@@ -152,6 +155,53 @@ export function App() {
     setSelectedRunner(null);
   };
 
+  const handleTrigger02 = async () => {
+    // Simple zero-setup mode: copy selected date & open GitHub Actions 02 workflow directly
+    if (!workerUrl) {
+      try {
+        await navigator.clipboard.writeText(selectedDate);
+      } catch {
+        // Ignore clipboard errors
+      }
+      const actionsUrl =
+        "https://github.com/skyfarmichi/skyel-jockey/actions/workflows/02_intraday_live_loop.yml";
+      window.open(actionsUrl, "_blank", "noopener,noreferrer");
+      setStatusMessage(
+        `已複製日期 ${selectedDate} 並打開 GitHub Actions「02」頁面！撳 Run workflow → 貼上日期就即刻開始預測。`
+      );
+      return;
+    }
+    const cachedPass = window.sessionStorage.getItem("hkjc_trigger_passcode") || "";
+    const passcode =
+      cachedPass || window.prompt("輸入觸發密碼（若 Worker 未設 TRIGGER_PASSCODE 可留空）：") || "";
+    if (passcode) {
+      window.sessionStorage.setItem("hkjc_trigger_passcode", passcode);
+    }
+
+    setIsTriggering(true);
+    setStatusMessage(null);
+    try {
+      const res = await fetch(`${workerUrl}/api/trigger-02`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ race_date: selectedDate, passcode }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        if (res.status === 401) window.sessionStorage.removeItem("hkjc_trigger_passcode");
+        setStatusMessage(`觸發失敗：${json.error || res.statusText}`);
+      } else {
+        setStatusMessage(
+          `已成功觸發 GitHub Actions 02（${selectedDate}）！大約 1–2 分鐘後自動更新，屆時按「載入該日預測」即可睇到最新預測。`
+        );
+      }
+    } catch {
+      setStatusMessage("無法連線至 Cloudflare Worker，請檢查 VITE_WORKER_URL 及 CORS 設定。");
+    } finally {
+      setIsTriggering(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#070b12] text-slate-100 flex flex-col">
       <HeaderStatusBar
@@ -171,9 +221,11 @@ export function App() {
               races={activeMeeting ? activeMeeting.races : []}
               selectedRaceNo={selectedRaceNo}
               statusMessage={statusMessage}
+              isTriggering={isTriggering}
               onDateChange={handleDateChange}
               onRaceChange={handleRaceChange}
               onLoadPrediction={() => loadForDate(selectedDate, true)}
+              onTrigger02={handleTrigger02}
             />
 
             <TrackBiasGauges bias={activeRace.bias} tempo={activeRace.projected_tempo} />

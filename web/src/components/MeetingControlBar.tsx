@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Calendar, Check, Copy, Play } from "lucide-react";
+import { Calendar, Check, Copy, Play, Zap } from "lucide-react";
 import { LiveRaceCard } from "../types/quant";
 
 interface Props {
@@ -8,9 +8,11 @@ interface Props {
   races: LiveRaceCard[];
   selectedRaceNo: number;
   statusMessage: string | null;
+  isTriggering: boolean;
   onDateChange: (date: string) => void;
   onRaceChange: (raceNo: number) => void;
   onLoadPrediction: () => void;
+  onTrigger02: () => void;
 }
 
 const COURSE_SHORT: Record<string, string> = {
@@ -24,9 +26,11 @@ export const MeetingControlBar: React.FC<Props> = ({
   races,
   selectedRaceNo,
   statusMessage,
+  isTriggering,
   onDateChange,
   onRaceChange,
   onLoadPrediction,
+  onTrigger02,
 }) => {
   const [copied, setCopied] = useState(false);
 
@@ -85,13 +89,23 @@ export const MeetingControlBar: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* Trigger / Load button */}
-        <button
-          onClick={onLoadPrediction}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition"
-        >
-          <Play className="w-3.5 h-3.5" /> 載入該日預測
-        </button>
+        {/* Trigger / Load buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={onLoadPrediction}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-slate-800/80 text-slate-200 border border-slate-700 hover:bg-slate-800 transition"
+          >
+            <Play className="w-3.5 h-3.5" /> 載入該日預測
+          </button>
+          <button
+            onClick={onTrigger02}
+            disabled={isTriggering}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 disabled:opacity-50 transition"
+          >
+            <Zap className="w-3.5 h-3.5" />
+            {isTriggering ? "觸發中..." : "觸發 02 預測"}
+          </button>
+        </div>
       </div>
 
       {/* Race Number Selector */}
