@@ -42,54 +42,84 @@ export function App() {
     return null;
   };
 
-  const loadForDate = useCallback(async (dateToLoad: string, showMissingNotice = false) => {
-    try {
-      const candidates = [
-        `/data/live/predictions_${dateToLoad}.json`,
-        `/data/live/predictions_live.json`,
-      ];
-      for (const url of candidates) {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) continue;
-        const parsed = parseMeetingJson(await res.json());
-        if (parsed && parsed.race_date === dateToLoad) {
-          setMeetingsByDate((prev) => ({ ...prev, [parsed.race_date]: parsed }));
-          setSelectedRaceNo((prev) =>
-            parsed.races.some((r) => r.race_no === prev) ? prev : parsed.races[0].race_no
+  const rawBase = (import.meta.env.VITE_GITHUB_RAW_BASE as string | undefined)?.replace(/\/$/, "");
+
+  const loadForDate = useCallback(
+    async (dateToLoad: string, showMissingNotice = false, allowAnyLiveDate = false) => {
+      try {
+        const candidates = [
+          `/data/live/predictions_${dateToLoad}.json`,
+          `/data/live/predictions_live.json`,
+          ...(rawBase
+            ? [
+                `${rawBase}/predictions_${dateToLoad}.json`,
+                `${rawBase}/predictions_live.json`,
+              ]
+            : []),
+        ];
+        for (const url of candidates) {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const contentType = res.headers.get("content-type") || "";
+          if (!contentType.includes("json")) continue;
+          const parsed = parseMeetingJson(await res.json());
+          if (!parsed) continue;
+
+          if (parsed.race_date === dateToLoad || (allowAnyLiveDate && parsed.races.length > 0)) {
+            setMeetingsByDate((prev) => ({ ...prev, [parsed.race_date]: parsed }));
+            if (parsed.race_date !== dateToLoad) {
+              setSelectedDate(parsed.race_date);
+              setSelectedRaceNo(parsed.races[0].race_no);
+            } else {
+              setSelectedRaceNo((prev) =>
+                parsed.races.some((r) => r.race_no === prev) ? prev : parsed.races[0].race_no
+              );
+            }
+            setIsLiveData(true);
+            setStatusMessage(null);
+            return;
+          }
+        }
+        if (showMissingNotice) {
+          setStatusMessage(
+            `暫時未搵到 ${dateToLoad} 嘅已產生預測 JSON（predictions_${dateToLoad}.json）。可以喺 GitHub Actions 執行 02_intraday_live_loop.yml 並填入該日期，或複製右邊指令於本機跑。`
           );
-          setIsLiveData(true);
-          setStatusMessage(null);
-          return;
+        }
+      } catch {
+        if (showMissingNotice) {
+          setStatusMessage(`無法讀取 ${dateToLoad} 嘅實時預測，目前保留預覽數據。`);
         }
       }
-      if (showMissingNotice) {
-        setStatusMessage(
-          `暫時未搵到 ${dateToLoad} 嘅已產生預測 JSON（predictions_${dateToLoad}.json）。可以喺 GitHub Actions 執行 02_intraday_live_loop.yml 並填入該日期，或複製右邊指令於本機跑。`
-        );
-      }
-    } catch {
-      if (showMissingNotice) {
-        setStatusMessage(`無法讀取 ${dateToLoad} 嘅實時預測，目前保留預覽數據。`);
-      }
-    }
-  }, []);
+    },
+    [rawBase]
+  );
 
   const loadBacktest = useCallback(async () => {
     try {
-      const res = await fetch("/data/live/backtest_report.json", { cache: "no-store" });
-      if (res.ok) {
+      const urls = [
+        "/data/live/backtest_report.json",
+        ...(rawBase ? [`${rawBase}/backtest_report.json`] : []),
+      ];
+      for (const url of urls) {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("json")) continue;
         const btJson = await res.json();
-        if (btJson?.folds?.length) setReport(btJson);
+        if (btJson?.folds?.length) {
+          setReport(btJson);
+          return;
+        }
       }
     } catch {
       // Keep preview report when static artifact isn't published yet
     }
-  }, []);
+  }, [rawBase]);
 
   useEffect(() => {
-    loadForDate(selectedDate, false);
+    loadForDate(selectedDate, false, true);
     loadBacktest();
-    const timer = window.setInterval(() => loadForDate(selectedDate, false), 60_000);
+    const timer = window.setInterval(() => loadForDate(selectedDate, false, false), 60_000);
     return () => window.clearInterval(timer);
   }, [selectedDate, loadForDate, loadBacktest]);
 
