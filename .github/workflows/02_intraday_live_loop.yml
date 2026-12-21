@@ -50,12 +50,14 @@ jobs:
           else
             echo "Skipping predict_live: run 00_initial_bootstrap.yml first to create champion model."
           fi
+          mkdir -p web/public/data/live
+          cp -f data/live/*.json web/public/data/live/ 2>/dev/null || true
 
       - name: Commit live JSON artifacts with rebase retry loop
         run: |
           git config user.name "hkjc-quant-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/live/ data/processed/
+          git add data/live/ data/processed/ web/public/data/live/
           if git diff --cached --quiet; then
             echo "No live snapshot changes."
             exit 0
