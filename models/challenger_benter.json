@@ -1,6 +1,6 @@
 {
-  "model_version": "v2.2_20261221_0902",
-  "trained_at_utc": "2026-12-21T09:02:22Z",
+  "model_version": "v2.2_20261221_0912",
+  "trained_at_utc": "2026-12-21T09:12:55Z",
   "half_life_days": 540.0,
   "lgb_weight": 0.35,
   "xgb_weight": 0.3,

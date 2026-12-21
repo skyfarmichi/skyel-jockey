@@ -1843,7 +1843,7 @@ parameters:
 [num_iterations: 600]
 [learning_rate: 0.03]
 [num_leaves: 31]
-[num_threads: 1]
+[num_threads: 2]
 [seed: 42]
 [deterministic: 0]
 [force_col_wise: 0]
