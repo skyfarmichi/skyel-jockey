@@ -424,6 +424,37 @@ def train_stage1_ensemble(
         callbacks=[lgb.early_stopping(40, verbose=False)],
     )
 
+    # 5) Market-Anchored Residual Model (learns ONLY what the public market missed!)
+    p_mkt_train = normalize_market_probs_by_race(train_sorted)
+    p_mkt_val = normalize_market_probs_by_race(val_sorted)
+    init_train = np.log(np.clip(p_mkt_train, 1e-5, 1.0 - 1e-5))
+    init_val = np.log(np.clip(p_mkt_val, 1e-5, 1.0 - 1e-5))
+
+    dtrain_res = lgb.Dataset(X_train, label=y_train, weight=w_train, init_score=init_train)
+    dval_res = lgb.Dataset(X_val, label=y_val, init_score=init_val, reference=dtrain_res)
+    residual_params = {
+        "objective": "binary",
+        "metric": "binary_logloss",
+        "learning_rate": 0.02,
+        "num_leaves": 15,
+        "min_child_samples": 60,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_alpha": 1.0,
+        "reg_lambda": 5.0,
+        "verbose": -1,
+        "seed": 77,
+    }
+    residual_booster = lgb.train(
+        residual_params,
+        dtrain_res,
+        num_boost_round=400,
+        valid_sets=[dval_res],
+        callbacks=[lgb.early_stopping(30, verbose=False)],
+    )
+    # Raw tree delta only (excludes init_score anchor)
+    val_residual_delta = residual_booster.predict(X_val, raw_score=True)
+
     # Standardize raw scores within each race before blending with LambdaRank
     def _race_zscore(df_ref: pd.DataFrame, scores: np.ndarray) -> np.ndarray:
         s = pd.Series(scores, index=df_ref.index)
@@ -439,12 +470,14 @@ def train_stage1_ensemble(
     blend_margin = lgb_weight * p_lgb_raw + xgb_weight * p_xgb_raw + rank_weight * p_rank_raw
     p_fund_val = softmax_by_race(val_sorted, blend_margin)
     p_place_val = place_model.predict_proba(X_val)[:, 1]
+    p_resid_val = softmax_by_race(val_sorted, init_val + val_residual_delta)
 
     return {
         "lgb_model": lgb_model,
         "xgb_model": xgb_model,
         "rank_model": rank_model,
         "place_model": place_model,
+        "residual_booster": residual_booster,
         "lgb_weight": lgb_weight,
         "xgb_weight": xgb_weight,
         "rank_weight": rank_weight,
@@ -453,6 +486,8 @@ def train_stage1_ensemble(
         "val_sorted": val_sorted,
         "val_p_fund": p_fund_val,
         "val_p_place": p_place_val,
+        "val_p_resid": p_resid_val,
+        "val_residual_delta": val_residual_delta,
     }
 
 
@@ -471,9 +506,11 @@ def save_challenger_artifacts(
         bundle["rank_model"].booster_.save_model(str(out_dir / "challenger_ranker.txt"))
     if bundle.get("place_model") is not None:
         bundle["place_model"].booster_.save_model(str(out_dir / "challenger_place.txt"))
+    if bundle.get("residual_booster") is not None:
+        bundle["residual_booster"].save_model(str(out_dir / "challenger_residual.txt"))
 
     meta = {
-        "model_version": f"v2.1_{datetime.utcnow().strftime('%Y%m%d_%H%M')}",
+        "model_version": f"v2.2_{datetime.utcnow().strftime('%Y%m%d_%H%M')}",
         "trained_at_utc": utc_now_iso(),
         "half_life_days": bundle["half_life_days"],
         "lgb_weight": bundle["lgb_weight"],
@@ -481,6 +518,7 @@ def save_challenger_artifacts(
         "rank_weight": bundle.get("rank_weight", 0.0),
         "has_ranker": bundle.get("rank_model") is not None,
         "has_place_model": bundle.get("place_model") is not None,
+        "has_residual_model": bundle.get("residual_booster") is not None,
         "feature_cols": bundle["feature_cols"],
         "benter_params": benter_params,
         "metrics": metrics,
@@ -530,16 +568,19 @@ def run_training_pipeline(
 
     p_fund = bundle["val_p_fund"]
     p_mkt = normalize_market_probs_by_race(val_eval_df)
-    mom = val_eval_df["odds_momentum_total"].fillna(0.0).to_numpy(dtype=float)
+    p_resid = bundle["val_p_resid"]
+    resid_delta = bundle["val_residual_delta"]
 
-    benter_params = fit_benter_conditional_logit(val_eval_df, p_fund, p_mkt, mom)
-    p_final = predict_benter_probs(val_eval_df, p_fund, p_mkt, benter_params, mom)
+    # Feed market-anchored residual delta directly into Stage 2 Conditional Logit
+    benter_params = fit_benter_conditional_logit(val_eval_df, p_fund, p_mkt, resid_delta)
+    p_final = predict_benter_probs(val_eval_df, p_fund, p_mkt, benter_params, resid_delta)
 
     y_val = val_eval_df["target_win"].fillna(0).to_numpy(dtype=float)
     y_place_val = val_eval_df["target_place"].fillna(0).to_numpy(dtype=float)
     metrics = {
         "fundamental": compute_calibration_metrics(y_val, p_fund),
         "market_baseline": compute_calibration_metrics(y_val, p_mkt),
+        "market_residual": compute_calibration_metrics(y_val, p_resid),
         "benter_combined": compute_calibration_metrics(y_val, p_final),
         "place_model": compute_calibration_metrics(y_place_val, bundle["val_p_place"]),
     }

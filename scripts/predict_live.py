@@ -350,13 +350,21 @@ def predict_meeting(
 
     feat_today["p_fund"] = softmax_by_race(feat_today, blend_margin)
     feat_today["p_market"] = normalize_market_probs_by_race(feat_today)
-    mom = feat_today["odds_momentum_total"].fillna(0.0).to_numpy(dtype=float)
+
+    # Use Market-Anchored Residual delta if v2.2 champion_residual.txt is present
+    resid_path = models_dir / "champion_residual.txt"
+    if resid_path.exists() and meta.get("has_residual_model"):
+        resid_booster = lgb.Booster(model_file=str(resid_path))
+        signal = resid_booster.predict(X, raw_score=True)
+    else:
+        signal = feat_today["odds_momentum_total"].fillna(0.0).to_numpy(dtype=float)
+
     feat_today["p_final"] = predict_benter_probs(
         feat_today,
         feat_today["p_fund"].to_numpy(dtype=float),
         feat_today["p_market"].to_numpy(dtype=float),
         benter_params,
-        mom,
+        signal,
     )
     shap_drivers = _compute_shap_rows(lgb_booster, X, feature_cols)
     feat_today["shap_top"] = shap_drivers
