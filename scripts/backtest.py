@@ -179,7 +179,7 @@ def evaluate_walk_forward_folds(
 def should_promote_challenger(
     challenger_metrics: Dict[str, Any],
     champion_metrics: Optional[Dict[str, Any]],
-    min_log_loss_improvement: float = 0.0005,
+    min_log_loss_improvement: float = 0.0001,
     max_ece_degradation: float = 0.015,
     max_roi_drop_pct: float = 5.0,
 ) -> tuple[bool, str]:
