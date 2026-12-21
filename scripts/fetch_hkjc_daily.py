@@ -135,7 +135,16 @@ def parse_racecard_page(
     soup = BeautifulSoup(html, "lxml")
     warnings: List[str] = []
 
-    card_table = soup.select_one("table.starter")
+    card_table = (
+        soup.select_one("table.starter")
+        or soup.select_one("div.starter table")
+    )
+    if card_table is None:
+        for tbl in soup.find_all("table"):
+            hdr = tbl.get_text(" ", strip=True).lower()
+            if "horse no" in hdr and "jockey" in hdr and "trainer" in hdr and "draw" in hdr:
+                card_table = tbl
+                break
     if card_table is None:
         return None, [], ["Missing table.starter on racecard page"]
 

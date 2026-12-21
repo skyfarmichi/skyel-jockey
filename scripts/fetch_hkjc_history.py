@@ -215,11 +215,31 @@ def parse_results_page(
     if "no information" in page_text.lower() or "racing information is not available" in page_text.lower():
         return None, [], [], [], []
 
-    race_table = soup.select_one("div.race_tab table")
-    perf_table = soup.select_one("table.performance")
+    race_table = (
+        soup.select_one("div.race_tab table")
+        or soup.select_one("table.table_bd")
+    )
+    perf_table = (
+        soup.select_one("div.performance table")
+        or soup.select_one("table.performance")
+        or soup.select_one("table.draggable")
+    )
+    if perf_table is None:
+        # Fallback: scan tables for standard HKJC results headers
+        for tbl in soup.find_all("table"):
+            hdr = tbl.get_text(" ", strip=True).lower()
+            if "pla." in hdr and "horse" in hdr and "jockey" in hdr and "trainer" in hdr:
+                perf_table = tbl
+                break
+
     if race_table is None or perf_table is None:
+        found_classes = [
+            f"{t.name}.{'.'.join(t.get('class', []))}"
+            for t in soup.find_all("table")[:8]
+        ]
         warnings.append(
-            f"Missing expected table(s): race_tab={race_table is not None}, performance={perf_table is not None}"
+            f"Missing expected table(s): race_tab={race_table is not None}, "
+            f"performance={perf_table is not None}; sample_tables={found_classes}"
         )
         return None, [], [], [], warnings
 
@@ -375,7 +395,7 @@ def parse_results_page(
 
     # Parse incident reports (optional table)
     incidents: List[Dict[str, Any]] = []
-    inc_table = soup.select_one("table.race_incident_report")
+    inc_table = soup.select_one("table.race_incident_report") or soup.select_one("div.race_incident_report table")
     if inc_table:
         horse_no_to_id = {r["horse_no"]: r["horse_id"] for r in runners}
         for tr in inc_table.find_all("tr")[1:]:
@@ -459,6 +479,8 @@ def ingest_date_range(
 
             status = "SCHEMA_WARN" if schema_warnings else ("OK" if meeting_races > 0 else "EMPTY")
             err_msg = "; ".join(schema_warnings)[:500] if schema_warnings else None
+            if schema_warnings:
+                logger.warning("Schema warnings for %s: %s", ckpt_key, err_msg)
             with get_connection(db_path) as conn:
                 set_checkpoint(conn, "fetch_hkjc_history", ckpt_key, status, meeting_races, err_msg)
             logger.info("Meeting %s -> %s (%d races)", ckpt_key, status, meeting_races)
