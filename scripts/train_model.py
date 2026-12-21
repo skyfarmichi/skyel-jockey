@@ -290,22 +290,38 @@ def train_stage1_ensemble(
     val_df: pd.DataFrame,
     feature_cols: List[str],
     half_life_days: float = 540.0,
-    lgb_weight: float = 0.55,
-    xgb_weight: float = 0.45,
+    lgb_weight: float = 0.35,
+    xgb_weight: float = 0.30,
+    rank_weight: float = 0.35,
     lgb_params: Optional[Dict[str, Any]] = None,
     xgb_params: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Train LightGBM + XGBoost Stage 1 models with exponential time-decay weights."""
+    """
+    Train Stage 1 Fundamental Ensemble (ZERO market/odds features):
+      1) LightGBM binary log-loss classifier (target_win)
+      2) XGBoost binary log-loss classifier (target_win)
+      3) LightGBM LambdaRank (full finishing order via PRB relevance 0..4)
+      4) Dedicated Top-3 Place classifier (target_place)
+    """
     import lightgbm as lgb
     import xgboost as xgb
 
-    X_train = train_df[feature_cols].fillna(0.0)
-    y_train = train_df["target_win"].fillna(0).astype(int)
-    w_train = compute_time_decay_weights(train_df["race_date"], str(train_df["race_date"].max()), half_life_days)
+    # Ensure deterministic race ordering for LambdaRank group arrays
+    train_sorted = train_df.sort_values(["race_date", "race_no", "race_id"]).reset_index(drop=True)
+    val_sorted = val_df.sort_values(["race_date", "race_no", "race_id"]).reset_index(drop=True)
 
-    X_val = val_df[feature_cols].fillna(0.0)
-    y_val = val_df["target_win"].fillna(0).astype(int)
+    X_train = train_sorted[feature_cols].fillna(0.0)
+    y_train = train_sorted["target_win"].fillna(0).astype(int)
+    y_place_train = train_sorted["target_place"].fillna(0).astype(int)
+    w_train = compute_time_decay_weights(
+        train_sorted["race_date"], str(train_sorted["race_date"].max()), half_life_days
+    )
 
+    X_val = val_sorted[feature_cols].fillna(0.0)
+    y_val = val_sorted["target_win"].fillna(0).astype(int)
+    y_place_val = val_sorted["target_place"].fillna(0).astype(int)
+
+    # 1) LightGBM binary Win classifier
     default_lgb = {
         "objective": "binary",
         "learning_rate": 0.03,
@@ -329,6 +345,7 @@ def train_stage1_ensemble(
         callbacks=[lgb.early_stopping(40, verbose=False)],
     )
 
+    # 2) XGBoost binary Win classifier
     default_xgb = {
         "objective": "binary:logistic",
         "eval_metric": "logloss",
@@ -354,19 +371,88 @@ def train_stage1_ensemble(
         verbose=False,
     )
 
-    p_lgb_raw = lgb_model.predict(X_val, raw_score=True)
-    p_xgb_raw = xgb_model.predict(X_val, output_margin=True)
-    blend_margin = lgb_weight * p_lgb_raw + xgb_weight * p_xgb_raw
-    p_fund_val = softmax_by_race(val_df.reset_index(drop=True), blend_margin)
+    # 3) LightGBM LambdaRank (learns from ALL 14 finishing positions per race!)
+    train_groups = train_sorted.groupby("race_id", sort=False).size().tolist()
+    val_groups = val_sorted.groupby("race_id", sort=False).size().tolist()
+    # Relevance labels 0..4 from PRB (4 = winner / top quintile, 0 = last)
+    y_rel_train = np.clip(
+        np.round(train_sorted["target_prb"].fillna(0.0).to_numpy(dtype=float) * 4.0), 0, 4
+    ).astype(int)
+    y_rel_val = np.clip(
+        np.round(val_sorted["target_prb"].fillna(0.0).to_numpy(dtype=float) * 4.0), 0, 4
+    ).astype(int)
+
+    rank_model = lgb.LGBMRanker(
+        objective="lambdarank",
+        learning_rate=0.03,
+        num_leaves=31,
+        min_child_samples=40,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        n_estimators=600,
+        random_state=42,
+        verbose=-1,
+    )
+    rank_model.fit(
+        X_train,
+        y_rel_train,
+        group=train_groups,
+        sample_weight=w_train,
+        eval_set=[(X_val, y_rel_val)],
+        eval_group=[val_groups],
+        eval_at=[3],
+        callbacks=[lgb.early_stopping(40, verbose=False)],
+    )
+
+    # 4) Dedicated Top-3 Place classifier
+    place_model = lgb.LGBMClassifier(
+        objective="binary",
+        learning_rate=0.03,
+        num_leaves=31,
+        min_child_samples=40,
+        subsample=0.8,
+        colsample_bytree=0.8,
+        n_estimators=600,
+        random_state=123,
+        verbose=-1,
+    )
+    place_model.fit(
+        X_train,
+        y_place_train,
+        sample_weight=w_train,
+        eval_set=[(X_val, y_place_val)],
+        callbacks=[lgb.early_stopping(40, verbose=False)],
+    )
+
+    # Standardize raw scores within each race before blending with LambdaRank
+    def _race_zscore(df_ref: pd.DataFrame, scores: np.ndarray) -> np.ndarray:
+        s = pd.Series(scores, index=df_ref.index)
+        g = s.groupby(df_ref["race_id"], sort=False)
+        mean = g.transform("mean")
+        std = g.transform("std").replace(0.0, np.nan)
+        return ((s - mean) / std).fillna(0.0).to_numpy(dtype=float)
+
+    p_lgb_raw = _race_zscore(val_sorted, lgb_model.predict(X_val, raw_score=True))
+    p_xgb_raw = _race_zscore(val_sorted, xgb_model.predict(X_val, output_margin=True))
+    p_rank_raw = _race_zscore(val_sorted, rank_model.predict(X_val))
+
+    blend_margin = lgb_weight * p_lgb_raw + xgb_weight * p_xgb_raw + rank_weight * p_rank_raw
+    p_fund_val = softmax_by_race(val_sorted, blend_margin)
+    p_place_val = place_model.predict_proba(X_val)[:, 1]
 
     return {
         "lgb_model": lgb_model,
         "xgb_model": xgb_model,
+        "rank_model": rank_model,
+        "place_model": place_model,
         "lgb_weight": lgb_weight,
         "xgb_weight": xgb_weight,
+        "rank_weight": rank_weight,
         "half_life_days": half_life_days,
         "feature_cols": feature_cols,
+        "val_sorted": val_sorted,
         "val_p_fund": p_fund_val,
+        "val_p_place": p_place_val,
     }
 
 
@@ -381,13 +467,20 @@ def save_challenger_artifacts(
     lgb_path = out_dir / "challenger_model.txt"
     bundle["lgb_model"].booster_.save_model(str(lgb_path))
     bundle["xgb_model"].save_model(str(out_dir / "challenger_xgb.json"))
+    if bundle.get("rank_model") is not None:
+        bundle["rank_model"].booster_.save_model(str(out_dir / "challenger_ranker.txt"))
+    if bundle.get("place_model") is not None:
+        bundle["place_model"].booster_.save_model(str(out_dir / "challenger_place.txt"))
 
     meta = {
-        "model_version": f"v2.0_{datetime.utcnow().strftime('%Y%m%d_%H%M')}",
+        "model_version": f"v2.1_{datetime.utcnow().strftime('%Y%m%d_%H%M')}",
         "trained_at_utc": utc_now_iso(),
         "half_life_days": bundle["half_life_days"],
         "lgb_weight": bundle["lgb_weight"],
         "xgb_weight": bundle["xgb_weight"],
+        "rank_weight": bundle.get("rank_weight", 0.0),
+        "has_ranker": bundle.get("rank_model") is not None,
+        "has_place_model": bundle.get("place_model") is not None,
         "feature_cols": bundle["feature_cols"],
         "benter_params": benter_params,
         "metrics": metrics,
@@ -433,19 +526,22 @@ def run_training_pipeline(
 
     feature_cols = select_stage1_features(train_df)
     bundle = train_stage1_ensemble(train_df, val_df, feature_cols, half_life_days=half_life_days)
+    val_eval_df = bundle["val_sorted"]
 
     p_fund = bundle["val_p_fund"]
-    p_mkt = normalize_market_probs_by_race(val_df)
-    mom = val_df["odds_momentum_total"].fillna(0.0).to_numpy(dtype=float)
+    p_mkt = normalize_market_probs_by_race(val_eval_df)
+    mom = val_eval_df["odds_momentum_total"].fillna(0.0).to_numpy(dtype=float)
 
-    benter_params = fit_benter_conditional_logit(val_df, p_fund, p_mkt, mom)
-    p_final = predict_benter_probs(val_df, p_fund, p_mkt, benter_params, mom)
+    benter_params = fit_benter_conditional_logit(val_eval_df, p_fund, p_mkt, mom)
+    p_final = predict_benter_probs(val_eval_df, p_fund, p_mkt, benter_params, mom)
 
-    y_val = val_df["target_win"].fillna(0).to_numpy(dtype=float)
+    y_val = val_eval_df["target_win"].fillna(0).to_numpy(dtype=float)
+    y_place_val = val_eval_df["target_place"].fillna(0).to_numpy(dtype=float)
     metrics = {
         "fundamental": compute_calibration_metrics(y_val, p_fund),
         "market_baseline": compute_calibration_metrics(y_val, p_mkt),
         "benter_combined": compute_calibration_metrics(y_val, p_final),
+        "place_model": compute_calibration_metrics(y_place_val, bundle["val_p_place"]),
     }
     save_challenger_artifacts(bundle, benter_params, metrics)
     return {"benter_params": benter_params, "metrics": metrics}

@@ -234,6 +234,8 @@ def run_champion_challenger_gate(models_dir: Path = MODELS_DIR) -> Dict[str, Any
         for src_name, dst_name in [
             ("challenger_model.txt", "champion_model.txt"),
             ("challenger_xgb.json", "champion_xgb.json"),
+            ("challenger_ranker.txt", "champion_ranker.txt"),
+            ("challenger_place.txt", "champion_place.txt"),
             ("challenger_benter.json", "champion_benter.json"),
         ]:
             src = models_dir / src_name

@@ -324,7 +324,29 @@ def predict_meeting(
     X = feat_today[feature_cols].fillna(0.0)
     lgb_raw = lgb_booster.predict(X, raw_score=True)
     xgb_raw = xgb_model.predict(X, output_margin=True)
-    blend_margin = lgb_weight * lgb_raw + xgb_weight * xgb_raw
+
+    ranker_path = models_dir / "champion_ranker.txt"
+    rank_weight = float(meta.get("rank_weight", 0.0))
+    if ranker_path.exists() and rank_weight > 0.0:
+        rank_booster = lgb.Booster(model_file=str(ranker_path))
+        rank_raw = rank_booster.predict(X)
+
+        def _rz(arr: np.ndarray) -> np.ndarray:
+            s = pd.Series(arr, index=feat_today.index)
+            g = s.groupby(feat_today["race_id"], sort=False)
+            return ((s - g.transform("mean")) / g.transform("std").replace(0.0, np.nan)).fillna(0.0).to_numpy(dtype=float)
+
+        blend_margin = lgb_weight * _rz(lgb_raw) + xgb_weight * _rz(xgb_raw) + rank_weight * _rz(rank_raw)
+    else:
+        blend_margin = lgb_weight * lgb_raw + xgb_weight * xgb_raw
+
+    # Optional dedicated Top-3 Place model (blended with Harville in race loop)
+    place_path = models_dir / "champion_place.txt"
+    if place_path.exists():
+        place_booster = lgb.Booster(model_file=str(place_path))
+        feat_today["p_place_model"] = np.clip(place_booster.predict(X), 0.0, 1.0)
+    else:
+        feat_today["p_place_model"] = np.nan
 
     feat_today["p_fund"] = softmax_by_race(feat_today, blend_margin)
     feat_today["p_market"] = normalize_market_probs_by_race(feat_today)
@@ -401,6 +423,7 @@ def predict_meeting(
                     "win_odds": win_odds_val,
                     "odds_history": hist_odds,
                     "odds_momentum_total": round(float(r["odds_momentum_total"]), 4),
+                    "p_place_model": float(r["p_place_model"]) if pd.notna(r.get("p_place_model")) else None,
                     "scratched_flag": int(r.get("scratched_flag") or 0),
                     "shap_top": r["shap_top"],
                 }
@@ -408,10 +431,12 @@ def predict_meeting(
 
         adjusted = apply_intraday_bias_adjustments(runners_in, bias_state)
         win_probs = np.array([max(1e-6, float(x["p_final_adj"])) for x in adjusted], dtype=float)
-        place_probs = harville_place_probabilities(win_probs, top_k=3)
+        harville_place = harville_place_probabilities(win_probs, top_k=3)
 
         final_runners: List[Dict[str, Any]] = []
         for idx_r, x in enumerate(adjusted):
+            pm = x.get("p_place_model")
+            p_place_final = (0.5 * float(pm) + 0.5 * float(harville_place[idx_r])) if pm is not None else float(harville_place[idx_r])
             final_runners.append(
                 {
                     "horse_id": x["horse_id"],
@@ -426,7 +451,7 @@ def predict_meeting(
                     "p_fund": x["p_fund"],
                     "p_market": x["p_market"],
                     "p_final": x["p_final_adj"],
-                    "p_place": round(float(place_probs[idx_r]), 4),
+                    "p_place": round(float(np.clip(p_place_final, 0.0, 1.0)), 4),
                     "win_odds": x["win_odds"],
                     "odds_history": x["odds_history"],
                     "odds_momentum_total": x["odds_momentum_total"],

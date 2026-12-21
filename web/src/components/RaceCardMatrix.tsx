@@ -58,6 +58,7 @@ export const RaceCardMatrix: React.FC<Props> = ({ runners, selectedId, onSelect 
               <th className="py-2.5 px-2 text-right">市場隱含</th>
               <th className="py-2.5 px-3">賠率走勢</th>
               <th className="py-2.5 px-2 text-right">最終勝率</th>
+              <th className="py-2.5 px-2 text-right">位置率</th>
               <th className="py-2.5 px-2 text-right">期望值 EV</th>
               <th className="py-2.5 px-2 text-right">凱利注碼</th>
               <th className="py-2.5 px-2 w-8"></th>
@@ -130,6 +131,9 @@ export const RaceCardMatrix: React.FC<Props> = ({ runners, selectedId, onSelect 
                   </td>
                   <td className="py-2.5 px-2 text-right font-mono font-bold text-emerald-300">
                     {(r.p_final * 100).toFixed(1)}%
+                  </td>
+                  <td className="py-2.5 px-2 text-right font-mono text-sky-300">
+                    {(r.p_place * 100).toFixed(1)}%
                   </td>
                   <td className="py-2.5 px-2 text-right font-mono">
                     <span
