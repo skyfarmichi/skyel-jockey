@@ -456,14 +456,15 @@ def ingest_date_range(
                 }
                 html = fetch_html_with_backoff(session, HKJC_RESULTS_URL, params)
                 race, runners, dividends, incidents, warns = parse_results_page(html, iso, course, race_no)
-                schema_warnings.extend(warns)
 
                 if race is None:
-                    # First race missing means no meeting at this venue today
-                    if race_no == 1:
-                        break
-                    # Subsequent missing race means end of card
+                    # Only flag schema warnings if Race 1 itself fails to parse;
+                    # missing Race 9/11 on an 8/10-race card is normal end-of-meeting.
+                    if race_no == 1 and warns:
+                        schema_warnings.extend(warns)
                     break
+
+                schema_warnings.extend(warns)
 
                 with get_connection(db_path) as conn:
                     upsert_race(conn, race)
