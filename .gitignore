@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Web
+web/node_modules/
+web/dist/
+
+# Local raw caches & secrets
+data/raw/
+.env
+*.local

@@ -1,0 +1,71 @@
+name: 01 Daily Racecard and Post-Race Ingest
+
+on:
+  schedule:
+    # Pre-race racecard & weather check (08:30 HKT = 00:30 UTC daily on race days Wed/Sun)
+    - cron: '30 0 * * 0,3'
+    # Post-race results ingest (23:55 HKT = 15:55 UTC Wed, 19:30 HKT = 11:30 UTC Sun)
+    - cron: '55 15 * * 3'
+    - cron: '30 11 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Ingestion mode (racecard or results)'
+        required: true
+        default: 'racecard'
+      race_date:
+        description: 'Optional ISO date YYYY-MM-DD'
+        required: false
+
+concurrency:
+  group: hkjc-data-write
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch HKO weather & HKJC data
+        env:
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_DATE: ${{ github.event.inputs.race_date }}
+        run: |
+          DATE="${INPUT_DATE:-$(TZ=Asia/Hong_Kong date +%Y-%m-%d)}"
+          MODE="${INPUT_MODE:-racecard}"
+          python -m scripts.fetch_hko_weather --date "$DATE"
+          python -m scripts.fetch_hkjc_daily --mode "$MODE" --date "$DATE"
+          if [ "$MODE" = "results" ]; then
+            python -m scripts.intraday_update --date "$DATE"
+          fi
+
+      - name: Commit updated data with rebase retry loop
+        run: |
+          git config user.name "hkjc-quant-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): daily ingest $(TZ=Asia/Hong_Kong date +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${{ github.ref_name }}" && git push origin HEAD && exit 0
+            echo "Push conflict on attempt $i; retrying..."
+            sleep $((i * 2))
+          done
+          exit 1

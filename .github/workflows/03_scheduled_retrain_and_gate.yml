@@ -1,0 +1,55 @@
+name: 03 Scheduled Retrain and Champion Gate
+
+on:
+  schedule:
+    # Weekly retrain every Monday 04:00 HKT (Sunday 20:00 UTC)
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: hkjc-model-write
+  cancel-in-progress: false
+
+jobs:
+  retrain-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests (zero leakage guard)
+        run: python -m pytest tests/ -v
+
+      - name: Train Challenger Benter model
+        run: python -m scripts.train_model
+
+      - name: Evaluate Champion / Challenger Gate
+        run: python -m scripts.backtest --gate-only
+
+      - name: Commit gated model artifacts with rebase retry loop
+        run: |
+          git config user.name "hkjc-quant-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add models/ data/live/backtest_report.json
+          if git diff --cached --quiet; then
+            echo "No model updates."
+            exit 0
+          fi
+          git commit -m "chore(model): retrain & gate $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${{ github.ref_name }}" && git push origin HEAD && exit 0
+            sleep $((i * 2))
+          done
+          exit 1

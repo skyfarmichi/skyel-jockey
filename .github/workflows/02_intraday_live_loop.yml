@@ -1,0 +1,69 @@
+name: 02 Intraday Live Odds and Track Bias Loop
+
+# Strictly windowed to HKJC race meetings to protect Free Tier minutes (<2000/mo):
+#   - Wednesday Night (HV): 18:00–23:30 HKT = 10:00–15:30 UTC (every 20 mins)
+#   - Sunday Day (ST):      12:00–18:30 HKT = 04:00–10:30 UTC (every 20 mins)
+on:
+  schedule:
+    - cron: '*/20 10-15 * * 3'
+    - cron: '*/20 4-10 * * 0'
+  workflow_dispatch:
+    inputs:
+      race_date:
+        description: 'Optional ISO date YYYY-MM-DD'
+        required: false
+
+concurrency:
+  group: hkjc-data-write
+  cancel-in-progress: false
+
+jobs:
+  intraday-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Capture live odds, changes, bias & multi-race predictions
+        env:
+          INPUT_DATE: ${{ github.event.inputs.race_date }}
+        run: |
+          DATE="${INPUT_DATE:-$(TZ=Asia/Hong_Kong date +%Y-%m-%d)}"
+          python -m scripts.fetch_hko_weather --date "$DATE"
+          python -m scripts.fetch_hkjc_daily --mode racecard --date "$DATE"
+          python -m scripts.fetch_live_odds --date "$DATE"
+          python -m scripts.intraday_update --date "$DATE"
+          if [ -f models/champion_benter.json ]; then
+            python -m scripts.predict_live --date "$DATE"
+          else
+            echo "Skipping predict_live: run 00_initial_bootstrap.yml first to create champion model."
+          fi
+
+      - name: Commit live JSON artifacts with rebase retry loop
+        run: |
+          git config user.name "hkjc-quant-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/live/ data/processed/
+          if git diff --cached --quiet; then
+            echo "No live snapshot changes."
+            exit 0
+          fi
+          git commit -m "chore(live): odds & bias snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${{ github.ref_name }}" && git push origin HEAD && exit 0
+            echo "Push conflict on attempt $i; retrying..."
+            sleep $((i * 2))
+          done
+          exit 1

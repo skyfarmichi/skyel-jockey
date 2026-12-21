@@ -1,0 +1,174 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { HeaderStatusBar } from "./components/HeaderStatusBar";
+import { MeetingControlBar } from "./components/MeetingControlBar";
+import { TrackBiasGauges } from "./components/TrackBiasGauges";
+import { RaceCardMatrix } from "./components/RaceCardMatrix";
+import { ShapDrawer } from "./components/ShapDrawer";
+import { BacktestView } from "./components/BacktestView";
+import { DEMO_BACKTEST, DEMO_MEETINGS } from "./data/mockLive";
+import { BacktestReport, LiveMeetingPayload, RunnerPrediction } from "./types/quant";
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<"live" | "backtest">("live");
+  const [meetingsByDate, setMeetingsByDate] = useState<Record<string, LiveMeetingPayload>>(() => {
+    const map: Record<string, LiveMeetingPayload> = {};
+    DEMO_MEETINGS.forEach((m) => {
+      map[m.race_date] = m;
+    });
+    return map;
+  });
+  const [selectedDate, setSelectedDate] = useState<string>(DEMO_MEETINGS[0].race_date);
+  const [selectedRaceNo, setSelectedRaceNo] = useState<number>(
+    DEMO_MEETINGS[0].races[DEMO_MEETINGS[0].races.length - 1].race_no
+  );
+  const [report, setReport] = useState<BacktestReport>(DEMO_BACKTEST);
+  const [isLiveData, setIsLiveData] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [selectedRunner, setSelectedRunner] = useState<RunnerPrediction | null>(null);
+
+  const parseMeetingJson = (json: unknown): LiveMeetingPayload | null => {
+    const obj = json as Record<string, unknown>;
+    if (Array.isArray(obj?.races) && obj.races.length > 0) {
+      return obj as unknown as LiveMeetingPayload;
+    }
+    if (Array.isArray(obj?.runners) && obj.runners.length > 0) {
+      return {
+        race_date: String(obj.race_date),
+        updated_at_utc: String(obj.updated_at_utc ?? ""),
+        model_version: "live",
+        races: [obj as never],
+      };
+    }
+    return null;
+  };
+
+  const loadForDate = useCallback(async (dateToLoad: string, showMissingNotice = false) => {
+    try {
+      const candidates = [
+        `/data/live/predictions_${dateToLoad}.json`,
+        `/data/live/predictions_live.json`,
+      ];
+      for (const url of candidates) {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const parsed = parseMeetingJson(await res.json());
+        if (parsed && parsed.race_date === dateToLoad) {
+          setMeetingsByDate((prev) => ({ ...prev, [parsed.race_date]: parsed }));
+          setSelectedRaceNo((prev) =>
+            parsed.races.some((r) => r.race_no === prev) ? prev : parsed.races[0].race_no
+          );
+          setIsLiveData(true);
+          setStatusMessage(null);
+          return;
+        }
+      }
+      if (showMissingNotice) {
+        setStatusMessage(
+          `暫時未搵到 ${dateToLoad} 嘅已產生預測 JSON（predictions_${dateToLoad}.json）。可以喺 GitHub Actions 執行 02_intraday_live_loop.yml 並填入該日期，或複製右邊指令於本機跑。`
+        );
+      }
+    } catch {
+      if (showMissingNotice) {
+        setStatusMessage(`無法讀取 ${dateToLoad} 嘅實時預測，目前保留預覽數據。`);
+      }
+    }
+  }, []);
+
+  const loadBacktest = useCallback(async () => {
+    try {
+      const res = await fetch("/data/live/backtest_report.json", { cache: "no-store" });
+      if (res.ok) {
+        const btJson = await res.json();
+        if (btJson?.folds?.length) setReport(btJson);
+      }
+    } catch {
+      // Keep preview report when static artifact isn't published yet
+    }
+  }, []);
+
+  useEffect(() => {
+    loadForDate(selectedDate, false);
+    loadBacktest();
+    const timer = window.setInterval(() => loadForDate(selectedDate, false), 60_000);
+    return () => window.clearInterval(timer);
+  }, [selectedDate, loadForDate, loadBacktest]);
+
+  const availableDates = useMemo(
+    () => Object.keys(meetingsByDate).sort(),
+    [meetingsByDate]
+  );
+
+  const activeMeeting = meetingsByDate[selectedDate];
+  const fallbackMeeting = DEMO_MEETINGS[0];
+  const displayedMeeting = activeMeeting ?? fallbackMeeting;
+  const activeRace =
+    displayedMeeting.races.find((r) => r.race_no === selectedRaceNo) ?? displayedMeeting.races[0];
+
+  const handleDateChange = (newDate: string) => {
+    if (!newDate) return;
+    setSelectedDate(newDate);
+    setSelectedRunner(null);
+    const localMatch = meetingsByDate[newDate];
+    if (localMatch) {
+      setSelectedRaceNo(localMatch.races[0].race_no);
+      setStatusMessage(null);
+    } else {
+      loadForDate(newDate, true);
+    }
+  };
+
+  const handleRaceChange = (raceNo: number) => {
+    setSelectedRaceNo(raceNo);
+    setSelectedRunner(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#070b12] text-slate-100 flex flex-col">
+      <HeaderStatusBar
+        race={activeRace}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onRefresh={() => loadForDate(selectedDate, true)}
+        isLiveData={isLiveData}
+      />
+
+      <main className="max-w-7xl w-full mx-auto px-4 py-5 space-y-4 flex-1">
+        {activeTab === "live" ? (
+          <>
+            <MeetingControlBar
+              selectedDate={selectedDate}
+              availableDates={availableDates}
+              races={activeMeeting ? activeMeeting.races : []}
+              selectedRaceNo={selectedRaceNo}
+              statusMessage={statusMessage}
+              onDateChange={handleDateChange}
+              onRaceChange={handleRaceChange}
+              onLoadPrediction={() => loadForDate(selectedDate, true)}
+            />
+
+            <TrackBiasGauges bias={activeRace.bias} tempo={activeRace.projected_tempo} />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400 px-1">
+              <span>撳任何一匹馬睇五大 SHAP 主因及哈維爾前三位置率</span>
+              <span>
+                模型：{displayedMeeting.model_version} · 每 60 秒自動更新 · 最新快照：{activeRace.updated_at_utc}
+              </span>
+            </div>
+
+            <RaceCardMatrix
+              runners={activeRace.runners}
+              selectedId={selectedRunner?.horse_id ?? null}
+              onSelect={setSelectedRunner}
+            />
+          </>
+        ) : (
+          <BacktestView report={report} />
+        )}
+      </main>
+
+      <ShapDrawer runner={selectedRunner} onClose={() => setSelectedRunner(null)} />
+    </div>
+  );
+}
+
+export default App;

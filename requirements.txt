@@ -1,0 +1,21 @@
+# HKJC Quantitative Prediction Platform (v2.0)
+# Core data & HTTP
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+lxml>=5.2.0
+tenacity>=8.3.0
+pandas>=2.2.0
+polars>=0.20.0
+pyarrow>=15.0.0
+numpy>=1.26.0
+
+# Quantitative modeling & tuning (used in Phases 4-5)
+scipy>=1.13.0
+scikit-learn>=1.4.0
+lightgbm>=4.3.0
+xgboost>=2.0.0
+optuna>=3.6.0
+shap>=0.45.0
+
+# Testing
+pytest>=8.2.0

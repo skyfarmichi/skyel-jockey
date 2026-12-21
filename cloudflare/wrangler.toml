@@ -1,0 +1,17 @@
+name = "hkjc-quant-worker"
+main = "worker/src/index.ts"
+compatibility_date = "2025-12-01"
+
+# Cloudflare Free Tier Cron (Wed 10-15 UTC, Sun 04-10 UTC)
+[triggers]
+crons = ["*/15 10-15 * * 3", "*/15 4-10 * * 0"]
+
+# Bindings (populate IDs via `wrangler d1 create` and `wrangler kv:namespace create`)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "hkjc-quant-db"
+# database_id = "<YOUR_D1_DATABASE_ID>"
+
+# [[kv_namespaces]]
+# binding = "QUANT_KV"
+# id = "<YOUR_KV_NAMESPACE_ID>"
