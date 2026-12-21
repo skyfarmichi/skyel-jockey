@@ -20,9 +20,10 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import pandas as pd
 
-from scripts.config import DEFAULT_DB_PATH, LIVE_DIR, MODELS_DIR
+from scripts.config import DEFAULT_DB_PATH, HTTP_HEADERS, LIVE_DIR, MODELS_DIR, REQUEST_TIMEOUT_SEC
 from scripts.db import get_connection, init_db, utc_now_iso
 from scripts.features import build_point_in_time_features
+from scripts.fetch_hkjc_history import _extract_query_param, _safe_int
 from scripts.intraday_update import (
     DEFAULT_PRIOR_STRENGTH,
     apply_intraday_bias_adjustments,
@@ -37,6 +38,73 @@ from scripts.train_model import (
 )
 
 logger = logging.getLogger("hkjc.predict_live")
+
+HKJC_RACECARD_ZH_URL = "https://racing.hkjc.com/racing/information/Chinese/Racing/RaceCard.aspx"
+
+
+def fetch_hkjc_chinese_names(
+    race_date: str,
+    racecourse: str,
+    race_no: int,
+) -> Dict[str, Dict[str, str]]:
+    """
+    Fetch official HKJC Traditional Chinese names (馬名, 騎師, 練馬師) for a racecard,
+    keyed by `horse_id` (with `no:<horse_no>` fallback keys).
+    Never raises: returns {} gracefully on network/layout errors.
+    """
+    try:
+        import requests
+        from bs4 import BeautifulSoup
+
+        resp = requests.get(
+            HKJC_RACECARD_ZH_URL,
+            params={
+                "RaceDate": race_date.replace("-", "/"),
+                "Racecourse": racecourse,
+                "RaceNo": race_no,
+            },
+            headers=HTTP_HEADERS,
+            timeout=REQUEST_TIMEOUT_SEC,
+        )
+        resp.raise_for_status()
+        resp.encoding = "utf-8"
+        soup = BeautifulSoup(resp.text, "lxml")
+        card_table = soup.select_one("table.starter") or soup.select_one("div.starter table")
+        if card_table is None:
+            return {}
+
+        mapping: Dict[str, Dict[str, str]] = {}
+        tbody = card_table.find("tbody") or card_table
+        for tr in tbody.find_all("tr"):
+            tds = tr.find_all("td")
+            if len(tds) < 10:
+                continue
+            horse_no = _safe_int(tds[0].get_text(strip=True))
+            horse_a = tds[3].find("a")
+            horse_zh = horse_a.get_text(strip=True) if horse_a else tds[3].get_text(strip=True)
+            horse_id = (
+                _extract_query_param(horse_a["href"], "HorseId")
+                if horse_a and horse_a.has_attr("href")
+                else None
+            )
+            jockey_a = tds[6].find("a")
+            jockey_zh = jockey_a.get_text(strip=True) if jockey_a else tds[6].get_text(strip=True)
+            trainer_a = tds[9].find("a")
+            trainer_zh = trainer_a.get_text(strip=True) if trainer_a else tds[9].get_text(strip=True)
+
+            entry = {
+                "horse_name": horse_zh,
+                "jockey_name": jockey_zh,
+                "trainer_name": trainer_zh,
+            }
+            if horse_id:
+                mapping[horse_id] = entry
+            if horse_no is not None:
+                mapping[f"no:{horse_no}"] = entry
+        return mapping
+    except Exception as exc:
+        logger.warning("Could not fetch Chinese names for %s %s R%d: %s", race_date, racecourse, race_no, exc)
+        return {}
 
 GOING_ZH: Dict[str, str] = {
     "GF": "好至快地",
@@ -273,19 +341,24 @@ def predict_meeting(
         )
         bias_state["going_effective"] = GOING_ZH.get(str(bias_state.get("going_effective") or going_code), going_label)
 
+        # Fetch official HKJC Traditional Chinese names for display (馬名 / 騎師 / 練馬師)
+        zh_names = fetch_hkjc_chinese_names(target_date, course, race_no)
+
         runners_in: List[Dict[str, Any]] = []
         for _, r in grp.iterrows():
             hid = str(r["horse_id"])
+            hno = int(r["horse_no"]) if pd.notna(r.get("horse_no")) else 0
             rm = runner_meta.get((str(race_id), hid), {})
+            zh = zh_names.get(hid) or zh_names.get(f"no:{hno}") or {}
             win_odds_val = float(r["win_odds"]) if pd.notna(r.get("win_odds")) else 0.0
             hist_odds = odds_history_map.get(str(race_id), {}).get(hid) or ([win_odds_val] if win_odds_val > 0 else [])
             runners_in.append(
                 {
                     "horse_id": hid,
-                    "horse_no": int(r["horse_no"]) if pd.notna(r.get("horse_no")) else 0,
-                    "horse_name": str(r.get("horse_name") or hid),
-                    "jockey_name": str(rm.get("jockey_name") or r.get("jockey_id") or ""),
-                    "trainer_name": str(rm.get("trainer_name") or r.get("trainer_id") or ""),
+                    "horse_no": hno,
+                    "horse_name": zh.get("horse_name") or str(r.get("horse_name") or hid),
+                    "jockey_name": zh.get("jockey_name") or str(rm.get("jockey_name") or r.get("jockey_id") or ""),
+                    "trainer_name": zh.get("trainer_name") or str(rm.get("trainer_name") or r.get("trainer_id") or ""),
                     "draw": int(r["draw"]) if pd.notna(r.get("draw")) else 0,
                     "actual_weight": float(rm.get("actual_weight")) if pd.notna(rm.get("actual_weight")) else 0.0,
                     "prb_avg5": round(float(r["prb_avg5"]), 3),
