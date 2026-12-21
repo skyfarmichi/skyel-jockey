@@ -40,6 +40,7 @@ from scripts.train_model import (
 logger = logging.getLogger("hkjc.predict_live")
 
 HKJC_RACECARD_ZH_URL = "https://racing.hkjc.com/racing/information/Chinese/Racing/RaceCard.aspx"
+HKJC_RESULTS_ZH_URL = "https://racing.hkjc.com/racing/information/Chinese/Racing/LocalResults.aspx"
 
 
 def fetch_hkjc_chinese_names(
@@ -48,60 +49,91 @@ def fetch_hkjc_chinese_names(
     race_no: int,
 ) -> Dict[str, Dict[str, str]]:
     """
-    Fetch official HKJC Traditional Chinese names (馬名, 騎師, 練馬師) for a racecard,
-    keyed by `horse_id` (with `no:<horse_no>` fallback keys).
+    Fetch official HKJC Traditional Chinese names (馬名, 騎師, 練馬師) for a race.
+    Tries Chinese RaceCard.aspx first (upcoming/live meetings), then falls back
+    to Chinese LocalResults.aspx (completed past meetings).
     Never raises: returns {} gracefully on network/layout errors.
     """
     try:
         import requests
         from bs4 import BeautifulSoup
 
-        resp = requests.get(
-            HKJC_RACECARD_ZH_URL,
-            params={
-                "RaceDate": race_date.replace("-", "/"),
-                "Racecourse": racecourse,
-                "RaceNo": race_no,
-            },
-            headers=HTTP_HEADERS,
-            timeout=REQUEST_TIMEOUT_SEC,
-        )
+        params = {
+            "RaceDate": race_date.replace("-", "/"),
+            "Racecourse": racecourse,
+            "RaceNo": race_no,
+        }
+
+        # 1) Try Chinese RaceCard (upcoming / live meetings)
+        resp = requests.get(HKJC_RACECARD_ZH_URL, params=params, headers=HTTP_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
         resp.raise_for_status()
         resp.encoding = "utf-8"
         soup = BeautifulSoup(resp.text, "lxml")
         card_table = soup.select_one("table.starter") or soup.select_one("div.starter table")
-        if card_table is None:
+        if card_table is not None:
+            mapping: Dict[str, Dict[str, str]] = {}
+            tbody = card_table.find("tbody") or card_table
+            for tr in tbody.find_all("tr"):
+                tds = tr.find_all("td")
+                if len(tds) < 10:
+                    continue
+                horse_no = _safe_int(tds[0].get_text(strip=True))
+                horse_a = tds[3].find("a")
+                horse_zh = horse_a.get_text(strip=True) if horse_a else tds[3].get_text(strip=True)
+                horse_id = (
+                    _extract_query_param(horse_a["href"], "HorseId")
+                    if horse_a and horse_a.has_attr("href")
+                    else None
+                )
+                jockey_a = tds[6].find("a")
+                jockey_zh = jockey_a.get_text(strip=True) if jockey_a else tds[6].get_text(strip=True)
+                trainer_a = tds[9].find("a")
+                trainer_zh = trainer_a.get_text(strip=True) if trainer_a else tds[9].get_text(strip=True)
+                entry = {"horse_name": horse_zh, "jockey_name": jockey_zh, "trainer_name": trainer_zh}
+                if horse_id:
+                    mapping[horse_id] = entry
+                if horse_no is not None:
+                    mapping[f"no:{horse_no}"] = entry
+            if mapping:
+                return mapping
+
+        # 2) Fallback: Chinese LocalResults (completed past meetings)
+        resp_res = requests.get(HKJC_RESULTS_ZH_URL, params=params, headers=HTTP_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
+        resp_res.raise_for_status()
+        resp_res.encoding = "utf-8"
+        soup_res = BeautifulSoup(resp_res.text, "lxml")
+        perf_table = (
+            soup_res.select_one("div.performance table")
+            or soup_res.select_one("table.performance")
+            or soup_res.select_one("table.draggable")
+        )
+        if perf_table is None:
             return {}
 
-        mapping: Dict[str, Dict[str, str]] = {}
-        tbody = card_table.find("tbody") or card_table
-        for tr in tbody.find_all("tr"):
+        mapping_res: Dict[str, Dict[str, str]] = {}
+        tbody_res = perf_table.find("tbody") or perf_table
+        for tr in tbody_res.find_all("tr"):
             tds = tr.find_all("td")
-            if len(tds) < 10:
+            if len(tds) < 6:
                 continue
-            horse_no = _safe_int(tds[0].get_text(strip=True))
-            horse_a = tds[3].find("a")
-            horse_zh = horse_a.get_text(strip=True) if horse_a else tds[3].get_text(strip=True)
+            horse_no = _safe_int(tds[1].get_text(strip=True))
+            horse_a = tds[2].find("a")
+            horse_zh = horse_a.get_text(strip=True) if horse_a else tds[2].get_text(strip=True)
             horse_id = (
                 _extract_query_param(horse_a["href"], "HorseId")
                 if horse_a and horse_a.has_attr("href")
                 else None
             )
-            jockey_a = tds[6].find("a")
-            jockey_zh = jockey_a.get_text(strip=True) if jockey_a else tds[6].get_text(strip=True)
-            trainer_a = tds[9].find("a")
-            trainer_zh = trainer_a.get_text(strip=True) if trainer_a else tds[9].get_text(strip=True)
-
-            entry = {
-                "horse_name": horse_zh,
-                "jockey_name": jockey_zh,
-                "trainer_name": trainer_zh,
-            }
+            jockey_a = tds[3].find("a")
+            jockey_zh = jockey_a.get_text(strip=True) if jockey_a else tds[3].get_text(strip=True)
+            trainer_a = tds[4].find("a")
+            trainer_zh = trainer_a.get_text(strip=True) if trainer_a else tds[4].get_text(strip=True)
+            entry = {"horse_name": horse_zh, "jockey_name": jockey_zh, "trainer_name": trainer_zh}
             if horse_id:
-                mapping[horse_id] = entry
+                mapping_res[horse_id] = entry
             if horse_no is not None:
-                mapping[f"no:{horse_no}"] = entry
-        return mapping
+                mapping_res[f"no:{horse_no}"] = entry
+        return mapping_res
     except Exception as exc:
         logger.warning("Could not fetch Chinese names for %s %s R%d: %s", race_date, racecourse, race_no, exc)
         return {}
