@@ -7,5 +7,14 @@
     "challenger_log_loss": 0.2504,
     "champion_log_loss": null,
     "challenger_ece": 0.00761
+  },
+  {
+    "model_version": "v2.1_20261221_0523",
+    "evaluated_at_utc": "2026-12-21T05:23:55Z",
+    "promoted": false,
+    "reason": "Log Loss improvement (0.00020) < threshold (0.00050).",
+    "challenger_log_loss": 0.2502,
+    "champion_log_loss": 0.2504,
+    "challenger_ece": 0.00874
   }
 ]
