@@ -1,0 +1,218 @@
+{
+  "model_version": "v2.0_20261221_0233",
+  "trained_at_utc": "2026-12-21T02:33:30Z",
+  "half_life_days": 540.0,
+  "lgb_weight": 0.55,
+  "xgb_weight": 0.45,
+  "feature_cols": [
+    "distance",
+    "draw",
+    "rating_num",
+    "speed_fig_avg3",
+    "speed_fig_gl_adj_avg3",
+    "closing_eff_avg3",
+    "early_speed_idx",
+    "pace_match_adv",
+    "prb_avg5",
+    "future_form_idx",
+    "affinity_bayesian_prb",
+    "horse_elo",
+    "jockey_elo",
+    "trainer_elo",
+    "layoff_days",
+    "cum_dist_30d",
+    "cum_dist_60d",
+    "cum_dist_90d",
+    "bounce_risk",
+    "weight_to_bw_ratio",
+    "actual_weight_delta",
+    "horse_weight_delta",
+    "jt_combo_sr",
+    "ft_blinkers",
+    "ft_tongue_tie",
+    "ft_hood",
+    "career_runs_prior",
+    "speed_fig_avg3_delta_mean",
+    "speed_fig_avg3_z",
+    "speed_fig_avg3_rank_pct",
+    "speed_fig_gl_adj_avg3_delta_mean",
+    "speed_fig_gl_adj_avg3_z",
+    "speed_fig_gl_adj_avg3_rank_pct",
+    "closing_eff_avg3_delta_mean",
+    "closing_eff_avg3_z",
+    "closing_eff_avg3_rank_pct",
+    "prb_avg5_delta_mean",
+    "prb_avg5_z",
+    "prb_avg5_rank_pct",
+    "future_form_idx_delta_mean",
+    "future_form_idx_z",
+    "future_form_idx_rank_pct",
+    "affinity_bayesian_prb_delta_mean",
+    "affinity_bayesian_prb_z",
+    "affinity_bayesian_prb_rank_pct",
+    "horse_elo_delta_mean",
+    "horse_elo_z",
+    "horse_elo_rank_pct",
+    "jockey_elo_delta_mean",
+    "jockey_elo_z",
+    "jockey_elo_rank_pct",
+    "trainer_elo_delta_mean",
+    "trainer_elo_z",
+    "trainer_elo_rank_pct",
+    "jt_combo_sr_delta_mean",
+    "jt_combo_sr_z",
+    "jt_combo_sr_rank_pct",
+    "early_speed_idx_delta_mean",
+    "early_speed_idx_z",
+    "early_speed_idx_rank_pct",
+    "weight_to_bw_ratio_delta_mean",
+    "weight_to_bw_ratio_z",
+    "weight_to_bw_ratio_rank_pct",
+    "rating_num_delta_mean",
+    "rating_num_z",
+    "rating_num_rank_pct"
+  ],
+  "benter_params": {
+    "alpha": 0.3209,
+    "beta": 0.70292,
+    "gamma": 0.0,
+    "nll": 2.200514
+  },
+  "metrics": {
+    "fundamental": {
+      "log_loss": 0.2636,
+      "brier_score": 0.07136,
+      "ece": 0.00534,
+      "reliability_bins": [
+        {
+          "bin_mid": 0.05,
+          "pred_mean": 0.0545,
+          "obs_rate": 0.0563,
+          "count": 2131
+        },
+        {
+          "bin_mid": 0.15,
+          "pred_mean": 0.1338,
+          "obs_rate": 0.1361,
+          "count": 676
+        },
+        {
+          "bin_mid": 0.25,
+          "pred_mean": 0.2368,
+          "obs_rate": 0.1522,
+          "count": 92
+        },
+        {
+          "bin_mid": 0.35,
+          "pred_mean": 0.3346,
+          "obs_rate": 0.5,
+          "count": 10
+        },
+        {
+          "bin_mid": 0.45,
+          "pred_mean": 0.4311,
+          "obs_rate": 0.5,
+          "count": 4
+        },
+        {
+          "bin_mid": 0.55,
+          "pred_mean": 0.5211,
+          "obs_rate": 1.0,
+          "count": 1
+        }
+      ]
+    },
+    "market_baseline": {
+      "log_loss": 0.25204,
+      "brier_score": 0.06792,
+      "ece": 0.008,
+      "reliability_bins": [
+        {
+          "bin_mid": 0.05,
+          "pred_mean": 0.0408,
+          "obs_rate": 0.0422,
+          "count": 2133
+        },
+        {
+          "bin_mid": 0.15,
+          "pred_mean": 0.1407,
+          "obs_rate": 0.1559,
+          "count": 526
+        },
+        {
+          "bin_mid": 0.25,
+          "pred_mean": 0.2418,
+          "obs_rate": 0.2114,
+          "count": 175
+        },
+        {
+          "bin_mid": 0.35,
+          "pred_mean": 0.3396,
+          "obs_rate": 0.2222,
+          "count": 54
+        },
+        {
+          "bin_mid": 0.45,
+          "pred_mean": 0.4347,
+          "obs_rate": 0.4444,
+          "count": 18
+        },
+        {
+          "bin_mid": 0.55,
+          "pred_mean": 0.5435,
+          "obs_rate": 0.5714,
+          "count": 7
+        },
+        {
+          "bin_mid": 0.65,
+          "pred_mean": 0.6094,
+          "obs_rate": 1.0,
+          "count": 1
+        }
+      ]
+    },
+    "benter_combined": {
+      "log_loss": 0.2504,
+      "brier_score": 0.06815,
+      "ece": 0.00761,
+      "reliability_bins": [
+        {
+          "bin_mid": 0.05,
+          "pred_mean": 0.0459,
+          "obs_rate": 0.0412,
+          "count": 2114
+        },
+        {
+          "bin_mid": 0.15,
+          "pred_mean": 0.1392,
+          "obs_rate": 0.1472,
+          "count": 598
+        },
+        {
+          "bin_mid": 0.25,
+          "pred_mean": 0.2392,
+          "obs_rate": 0.2658,
+          "count": 158
+        },
+        {
+          "bin_mid": 0.35,
+          "pred_mean": 0.3367,
+          "obs_rate": 0.3611,
+          "count": 36
+        },
+        {
+          "bin_mid": 0.45,
+          "pred_mean": 0.455,
+          "obs_rate": 0.6667,
+          "count": 6
+        },
+        {
+          "bin_mid": 0.55,
+          "pred_mean": 0.5386,
+          "obs_rate": 0.0,
+          "count": 2
+        }
+      ]
+    }
+  }
+}

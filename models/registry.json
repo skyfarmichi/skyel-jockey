@@ -1,0 +1,11 @@
+[
+  {
+    "model_version": "v2.0_20261221_0233",
+    "evaluated_at_utc": "2026-12-21T02:33:31Z",
+    "promoted": true,
+    "reason": "No existing champion found; promoting initial challenger.",
+    "challenger_log_loss": 0.2504,
+    "champion_log_loss": null,
+    "challenger_ece": 0.00761
+  }
+]
