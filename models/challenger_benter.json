@@ -1,12 +1,13 @@
 {
-  "model_version": "v2.1_20261221_0544",
-  "trained_at_utc": "2026-12-21T05:44:12Z",
+  "model_version": "v2.2_20261221_0902",
+  "trained_at_utc": "2026-12-21T09:02:22Z",
   "half_life_days": 540.0,
   "lgb_weight": 0.35,
   "xgb_weight": 0.3,
   "rank_weight": 0.35,
   "has_ranker": true,
   "has_place_model": true,
+  "has_residual_model": true,
   "feature_cols": [
     "distance",
     "draw",
@@ -76,10 +77,10 @@
     "rating_num_rank_pct"
   ],
   "benter_params": {
-    "alpha": 0.2694,
-    "beta": 0.67604,
-    "gamma": 0.0,
-    "nll": 2.197564
+    "alpha": 0.26386,
+    "beta": 0.67795,
+    "gamma": 0.05794,
+    "nll": 2.197515
   },
   "metrics": {
     "fundamental": {
@@ -180,44 +181,93 @@
         }
       ]
     },
-    "benter_combined": {
-      "log_loss": 0.2502,
-      "brier_score": 0.0682,
-      "ece": 0.00874,
+    "market_residual": {
+      "log_loss": 0.25124,
+      "brier_score": 0.06829,
+      "ece": 0.00664,
       "reliability_bins": [
         {
           "bin_mid": 0.05,
-          "pred_mean": 0.0453,
+          "pred_mean": 0.0398,
+          "obs_rate": 0.043,
+          "count": 2140
+        },
+        {
+          "bin_mid": 0.15,
+          "pred_mean": 0.1415,
+          "obs_rate": 0.1451,
+          "count": 510
+        },
+        {
+          "bin_mid": 0.25,
+          "pred_mean": 0.2383,
+          "obs_rate": 0.2035,
+          "count": 172
+        },
+        {
+          "bin_mid": 0.35,
+          "pred_mean": 0.3426,
+          "obs_rate": 0.3167,
+          "count": 60
+        },
+        {
+          "bin_mid": 0.45,
+          "pred_mean": 0.4391,
+          "obs_rate": 0.4783,
+          "count": 23
+        },
+        {
+          "bin_mid": 0.55,
+          "pred_mean": 0.5474,
+          "obs_rate": 0.2857,
+          "count": 7
+        },
+        {
+          "bin_mid": 0.65,
+          "pred_mean": 0.6493,
+          "obs_rate": 0.5,
+          "count": 2
+        }
+      ]
+    },
+    "benter_combined": {
+      "log_loss": 0.2502,
+      "brier_score": 0.06821,
+      "ece": 0.0078,
+      "reliability_bins": [
+        {
+          "bin_mid": 0.05,
+          "pred_mean": 0.0452,
           "obs_rate": 0.04,
-          "count": 2102
+          "count": 2099
         },
         {
           "bin_mid": 0.15,
           "pred_mean": 0.139,
-          "obs_rate": 0.1551,
-          "count": 606
+          "obs_rate": 0.1525,
+          "count": 610
         },
         {
           "bin_mid": 0.25,
-          "pred_mean": 0.2429,
-          "obs_rate": 0.2367,
+          "pred_mean": 0.2435,
+          "obs_rate": 0.2485,
           "count": 169
         },
         {
           "bin_mid": 0.35,
-          "pred_mean": 0.3336,
-          "obs_rate": 0.4231,
-          "count": 26
+          "pred_mean": 0.3352,
+          "obs_rate": 0.4,
+          "count": 25
         },
         {
           "bin_mid": 0.45,
-          "pred_mean": 0.4334,
+          "pred_mean": 0.4343,
           "obs_rate": 0.5,
           "count": 10
         },
         {
           "bin_mid": 0.55,
-          "pred_mean": 0.5425,
+          "pred_mean": 0.539,
           "obs_rate": 0.0,
           "count": 1
         }
