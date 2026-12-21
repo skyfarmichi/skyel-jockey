@@ -29,6 +29,12 @@ export function App() {
 
   const workerUrl = (import.meta.env.VITE_WORKER_URL as string | undefined)?.replace(/\/$/, "");
 
+  const safeParseJson = async (res: Response): Promise<unknown> => {
+    const text = await res.text();
+    // Guard against Python json.dumps non-standard bare NaN/Infinity tokens
+    return JSON.parse(text.replace(/:\s*-?(?:NaN|Infinity)\b/g, ": null"));
+  };
+
   const parseMeetingJson = (json: unknown): LiveMeetingPayload | null => {
     const obj = json as Record<string, unknown>;
     if (Array.isArray(obj?.races) && obj.races.length > 0) {
@@ -65,7 +71,7 @@ export function App() {
           if (!res.ok) continue;
           const contentType = res.headers.get("content-type") || "";
           if (!contentType.includes("json")) continue;
-          const parsed = parseMeetingJson(await res.json());
+          const parsed = parseMeetingJson(await safeParseJson(res));
           if (!parsed) continue;
 
           if (parsed.race_date === dateToLoad || (allowAnyLiveDate && parsed.races.length > 0)) {
@@ -142,7 +148,7 @@ export function App() {
               if (!pr.ok) return;
               const pct = pr.headers.get("content-type") || "";
               if (!pct.includes("json")) return;
-              const parsed = parseMeetingJson(await pr.json());
+              const parsed = parseMeetingJson(await safeParseJson(pr));
               if (parsed && parsed.races.length > 0) {
                 fetched[parsed.race_date] = parsed;
               }

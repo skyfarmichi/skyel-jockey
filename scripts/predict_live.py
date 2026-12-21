@@ -411,6 +411,9 @@ def predict_meeting(
         weather = weather_by_station.get(station_code, {"temp_c": 22.0, "humidity_pct": 65.0, "rainfall_mm": 0.0})
         first_meta = runner_meta.get((str(race_id), final_runners[0]["horse_id"]), {}) if final_runners else {}
 
+        raw_rail = grp.iloc[0].get("rail_config")
+        rail_val = str(raw_rail) if pd.notna(raw_rail) and str(raw_rail).strip() else None
+
         race_cards.append(
             {
                 "race_id": str(race_id),
@@ -419,7 +422,7 @@ def predict_meeting(
                 "racecourse": course,
                 "distance": int(grp.iloc[0]["distance"]),
                 "surface": surface,
-                "rail_config": grp.iloc[0].get("rail_config") or None,
+                "rail_config": rail_val,
                 "race_class": str(first_meta.get("race_class") or ""),
                 "going": going_label,
                 "projected_tempo": str(grp.iloc[0]["projected_tempo"]),
@@ -436,8 +439,17 @@ def predict_meeting(
         "model_version": meta.get("model_version", "champion"),
         "races": race_cards,
     }
+    def _sanitize_for_json(obj: Any) -> Any:
+        if isinstance(obj, dict):
+            return {k: _sanitize_for_json(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [_sanitize_for_json(v) for v in obj]
+        if isinstance(obj, float) and (np.isnan(obj) or np.isinf(obj)):
+            return None
+        return obj
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    serialized = json.dumps(_sanitize_for_json(payload), ensure_ascii=False, indent=2, allow_nan=False)
     # 1) Save latest alias for backward compatibility
     output_path.write_text(serialized, encoding="utf-8")
     # 2) Save per-date archive so running another date never wipes previous meetings
