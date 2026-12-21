@@ -427,6 +427,7 @@ def ingest_date_range(
     db_path: str = str(DEFAULT_DB_PATH),
     resume: bool = True,
     max_races_per_meeting: int = 11,
+    meeting_days_only: bool = False,
 ) -> int:
     """Iterate dates, fetch ST/HV meetings with checkpoint/resume, and persist."""
     init_db(db_path)
@@ -436,6 +437,10 @@ def ingest_date_range(
     total_written = 0
 
     while cur <= end:
+        # Optional fast mode: Wed(2), Sat(5), Sun(6) only
+        if meeting_days_only and cur.weekday() not in (2, 5, 6):
+            cur += timedelta(days=1)
+            continue
         iso = cur.isoformat()
         hkjc_date = cur.strftime("%Y/%m/%d")
         for course in ("ST", "HV"):
@@ -498,8 +503,19 @@ def main() -> None:
     parser.add_argument("--end-date", default=date.today().isoformat(), help="ISO YYYY-MM-DD")
     parser.add_argument("--db-path", default=str(DEFAULT_DB_PATH))
     parser.add_argument("--no-resume", action="store_true", help="Re-fetch checkpointed meetings")
+    parser.add_argument(
+        "--meeting-days-only",
+        action="store_true",
+        help="Fast mode: check only Wed/Sat/Sun meetings (~2x fewer requests)",
+    )
     args = parser.parse_args()
-    written = ingest_date_range(args.start_date, args.end_date, args.db_path, resume=not args.no_resume)
+    written = ingest_date_range(
+        args.start_date,
+        args.end_date,
+        args.db_path,
+        resume=not args.no_resume,
+        meeting_days_only=args.meeting_days_only,
+    )
     logger.info("Completed historical ingestion. Races written: %d", written)
 
 

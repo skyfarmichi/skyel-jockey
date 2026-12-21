@@ -178,7 +178,11 @@ def predict_meeting(
         ).fetchall()
 
     if today_df.empty:
-        raise RuntimeError(f"No racecard rows found for {target_date}. Run fetch_hkjc_daily first.")
+        logger.warning(
+            "No racecard rows found for %s (non-race day or card not yet published). Skipping predictions.",
+            target_date,
+        )
+        return {"race_date": target_date, "updated_at_utc": utc_now_iso(), "races": []}
 
     # Map weather by station code
     weather_by_station: Dict[str, Dict[str, float]] = {}
