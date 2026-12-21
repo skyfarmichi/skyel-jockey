@@ -1,0 +1,16 @@
+{
+  "race_date": "2026-12-23",
+  "updated_at_utc": "2026-12-21T03:49:55Z",
+  "surfaces": {
+    "HV_Turf": {
+      "surface": "Turf",
+      "completed_surface_races": 0,
+      "prior_weight": 1.0,
+      "speed_variant_z": 0.0,
+      "rail_bias_z": 0.0,
+      "pace_style_bias_z": 0.0,
+      "going_effective": null,
+      "after_race_no": 0
+    }
+  }
+}
