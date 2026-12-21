@@ -3,6 +3,7 @@ import { HeaderStatusBar } from "./components/HeaderStatusBar";
 import { MeetingControlBar } from "./components/MeetingControlBar";
 import { TrackBiasGauges } from "./components/TrackBiasGauges";
 import { RaceCardMatrix } from "./components/RaceCardMatrix";
+import { ExoticComboPanel } from "./components/ExoticComboPanel";
 import { ShapDrawer } from "./components/ShapDrawer";
 import { BacktestView } from "./components/BacktestView";
 import { DEMO_BACKTEST, DEMO_MEETINGS } from "./data/mockLive";
@@ -297,6 +298,8 @@ export function App() {
               selectedId={selectedRunner?.horse_id ?? null}
               onSelect={setSelectedRunner}
             />
+
+            <ExoticComboPanel runners={activeRace.runners} />
           </>
         ) : (
           <BacktestView report={report} />
