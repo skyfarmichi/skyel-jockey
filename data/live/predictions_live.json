@@ -1,0 +1,5992 @@
+{
+  "race_date": "2026-12-23",
+  "updated_at_utc": "2026-12-21T09:25:11Z",
+  "model_version": "v2.2_20261221_0912",
+  "races": [
+    {
+      "race_id": "2026-12-23_HV_R01",
+      "race_date": "2026-12-23",
+      "race_no": 1,
+      "racecourse": "HV",
+      "distance": 1650,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 5",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_WINNINGDIAMOND",
+          "horse_no": 6,
+          "horse_name": "鑽得勝",
+          "jockey_name": "金誠剛",
+          "trainer_name": "游達榮",
+          "draw": 2,
+          "actual_weight": 126.0,
+          "prb_avg5": 0.668,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1505,
+          "p_market": 0.0833,
+          "p_final": 0.09861,
+          "p_place": 0.2905,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.4454,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.2257,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "horse_elo",
+              "impact": 0.1731,
+              "direction": "pos",
+              "label": "馬匹動態 Elo 評分"
+            },
+            {
+              "feature": "cum_dist_90d",
+              "impact": 0.1274,
+              "direction": "pos",
+              "label": "cum_dist_90d"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1194,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_COLOURFULWINNER",
+          "horse_no": 7,
+          "horse_name": "多彩多姿",
+          "jockey_name": "楊明綸",
+          "trainer_name": "蘇偉賢",
+          "draw": 9,
+          "actual_weight": 125.0,
+          "prb_avg5": 0.697,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1305,
+          "p_market": 0.0833,
+          "p_final": 0.09501,
+          "p_place": 0.2812,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1612,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1326,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1237,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1212,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0951,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_MULTISUPERSTAR",
+          "horse_no": 8,
+          "horse_name": "萬事勝利",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "告東尼",
+          "draw": 10,
+          "actual_weight": 124.0,
+          "prb_avg5": 0.604,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0991,
+          "p_market": 0.0833,
+          "p_final": 0.088309,
+          "p_place": 0.2636,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2689,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1321,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1168,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0907,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0613,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SETANTA",
+          "horse_no": 10,
+          "horse_name": "駟跑得",
+          "jockey_name": "鍾易禮 (-2)",
+          "trainer_name": "徐雨石",
+          "draw": 4,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.461,
+          "pace_role": "Stalker",
+          "p_fund": 0.0896,
+          "p_market": 0.0833,
+          "p_final": 0.086009,
+          "p_place": 0.2574,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1684,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1548,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1026,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0654,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0462,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GORGOR",
+          "horse_no": 3,
+          "horse_name": "暴風一族",
+          "jockey_name": "黎應揚",
+          "trainer_name": "桂福特",
+          "draw": 7,
+          "actual_weight": 128.0,
+          "prb_avg5": 0.45,
+          "pace_role": "Stalker",
+          "p_fund": 0.0854,
+          "p_market": 0.0833,
+          "p_final": 0.084908,
+          "p_place": 0.2545,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1665,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1128,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": -0.0741,
+              "direction": "neg",
+              "label": "早段前速指數"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": -0.0697,
+              "direction": "neg",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0597,
+              "direction": "pos",
+              "label": "排檔"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_WINDICATORFAMILY",
+          "horse_no": 12,
+          "horse_name": "威威父子",
+          "jockey_name": "田泰安",
+          "trainer_name": "巫偉傑",
+          "draw": 8,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.654,
+          "pace_role": "Stalker",
+          "p_fund": 0.0826,
+          "p_market": 0.0833,
+          "p_final": 0.084208,
+          "p_place": 0.2526,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1271,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1214,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0976,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.083,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0586,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_ONLYU",
+          "horse_no": 9,
+          "horse_name": "銳一",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "甘敏斯",
+          "draw": 12,
+          "actual_weight": 124.0,
+          "prb_avg5": 0.765,
+          "pace_role": "Stalker",
+          "p_fund": 0.0824,
+          "p_market": 0.0833,
+          "p_final": 0.084108,
+          "p_place": 0.2523,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.3954,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.128,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1246,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1242,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1014,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_MAJESTICLIFE",
+          "horse_no": 5,
+          "horse_name": "駿美一生",
+          "jockey_name": "何澤堯",
+          "trainer_name": "葉楚航",
+          "draw": 1,
+          "actual_weight": 127.0,
+          "prb_avg5": 0.276,
+          "pace_role": "Stalker",
+          "p_fund": 0.0677,
+          "p_market": 0.0833,
+          "p_final": 0.079908,
+          "p_place": 0.241,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2709,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1628,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1558,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.154,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1132,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_JOLLYCOMPANION",
+          "horse_no": 4,
+          "horse_name": "良駒好友",
+          "jockey_name": "紀仁安",
+          "trainer_name": "文家良",
+          "draw": 11,
+          "actual_weight": 127.0,
+          "prb_avg5": 0.287,
+          "pace_role": "Stalker",
+          "p_fund": 0.0657,
+          "p_market": 0.0833,
+          "p_final": 0.079308,
+          "p_place": 0.2393,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2431,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1438,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.1298,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.0999,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0843,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SPECIALHEDGE",
+          "horse_no": 11,
+          "horse_name": "精算特殊",
+          "jockey_name": "潘明輝",
+          "trainer_name": "鄭俊偉",
+          "draw": 5,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.281,
+          "pace_role": "Closer",
+          "p_fund": 0.055,
+          "p_market": 0.0833,
+          "p_final": 0.075608,
+          "p_place": 0.2292,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.2511,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1643,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1327,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1226,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0965,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FAMILYFORTUNE",
+          "horse_no": 1,
+          "horse_name": "富裕君子",
+          "jockey_name": "麥文堅",
+          "trainer_name": "方嘉柏",
+          "draw": 6,
+          "actual_weight": 134.0,
+          "prb_avg5": 0.38,
+          "pace_role": "Closer",
+          "p_fund": 0.0492,
+          "p_market": 0.0833,
+          "p_final": 0.073407,
+          "p_place": 0.2231,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1885,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.1804,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.162,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1333,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1333,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GLORIOUSRYDER",
+          "horse_no": 2,
+          "horse_name": "榮耀盛甲",
+          "jockey_name": "艾道拿",
+          "trainer_name": "黎昭昇",
+          "draw": 3,
+          "actual_weight": 132.0,
+          "prb_avg5": 0.18,
+          "pace_role": "Closer",
+          "p_fund": 0.0423,
+          "p_market": 0.0833,
+          "p_final": 0.070607,
+          "p_place": 0.2153,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.4627,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "horse_elo",
+              "impact": 0.3991,
+              "direction": "pos",
+              "label": "馬匹動態 Elo 評分"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.3488,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1971,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1619,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R02",
+      "race_date": "2026-12-23",
+      "race_no": 2,
+      "racecourse": "HV",
+      "distance": 1650,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 4",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_KWAICHUNGTALENTS",
+          "horse_no": 7,
+          "horse_name": "頑童",
+          "jockey_name": "楊明綸",
+          "trainer_name": "鄭俊偉",
+          "draw": 4,
+          "actual_weight": 125.0,
+          "prb_avg5": 0.855,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1964,
+          "p_market": 0.0833,
+          "p_final": 0.1065,
+          "p_place": 0.3107,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_z",
+              "impact": 0.3194,
+              "direction": "pos",
+              "label": "prb_avg5_z"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.2382,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.2114,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1944,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1834,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_HYMNBOOK",
+          "horse_no": 1,
+          "horse_name": "北斗福星",
+          "jockey_name": "麥文堅",
+          "trainer_name": "方嘉柏",
+          "draw": 1,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.554,
+          "pace_role": "Closer",
+          "p_fund": 0.1062,
+          "p_market": 0.0833,
+          "p_final": 0.0905,
+          "p_place": 0.2695,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.404,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1403,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.1165,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "actual_weight_delta",
+              "impact": 0.1106,
+              "direction": "pos",
+              "label": "負磅增減"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": -0.1052,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LOVELYMILES",
+          "horse_no": 11,
+          "horse_name": "愛心萬里",
+          "jockey_name": "巴度",
+          "trainer_name": "姚本輝",
+          "draw": 7,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.503,
+          "pace_role": "Stalker",
+          "p_fund": 0.1045,
+          "p_market": 0.0833,
+          "p_final": 0.0901,
+          "p_place": 0.2684,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1623,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.1339,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0913,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.0576,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "layoff_days",
+              "impact": 0.0573,
+              "direction": "pos",
+              "label": "休戰日數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_OLDTOWN",
+          "horse_no": 5,
+          "horse_name": "鋁神",
+          "jockey_name": "霍宏聲",
+          "trainer_name": "廖康銘",
+          "draw": 6,
+          "actual_weight": 130.0,
+          "prb_avg5": 0.53,
+          "pace_role": "Closer",
+          "p_fund": 0.091,
+          "p_market": 0.0833,
+          "p_final": 0.0869,
+          "p_place": 0.2599,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1804,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1475,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1128,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0767,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.0605,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_CALIFORNIAWAVES",
+          "horse_no": 6,
+          "horse_name": "加州熱浪",
+          "jockey_name": "何澤堯",
+          "trainer_name": "巫偉傑",
+          "draw": 11,
+          "actual_weight": 126.0,
+          "prb_avg5": 0.712,
+          "pace_role": "Stalker",
+          "p_fund": 0.0895,
+          "p_market": 0.0833,
+          "p_final": 0.0865,
+          "p_place": 0.2589,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2314,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1562,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1276,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1123,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.092,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LEAPINGSTAR",
+          "horse_no": 9,
+          "horse_name": "飛躍星伴",
+          "jockey_name": "班德禮",
+          "trainer_name": "大衛希斯",
+          "draw": 3,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.51,
+          "pace_role": "Closer",
+          "p_fund": 0.0887,
+          "p_market": 0.0833,
+          "p_final": 0.0863,
+          "p_place": 0.2583,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "horse_elo",
+              "impact": 0.2081,
+              "direction": "pos",
+              "label": "馬匹動態 Elo 評分"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1983,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.1928,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1673,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "layoff_days",
+              "impact": -0.1597,
+              "direction": "neg",
+              "label": "休戰日數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SHAMZ",
+          "horse_no": 4,
+          "horse_name": "劍飛聲",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "告東尼",
+          "draw": 9,
+          "actual_weight": 133.0,
+          "prb_avg5": 0.384,
+          "pace_role": "Closer",
+          "p_fund": 0.0642,
+          "p_market": 0.0833,
+          "p_final": 0.0793,
+          "p_place": 0.2394,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "horse_elo",
+              "impact": 0.4777,
+              "direction": "pos",
+              "label": "馬匹動態 Elo 評分"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.1534,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1157,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.0985,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0616,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GLORIOUSJOURNEY",
+          "horse_no": 3,
+          "horse_name": "本領非凡",
+          "jockey_name": "黎應揚",
+          "trainer_name": "羅富全",
+          "draw": 5,
+          "actual_weight": 133.0,
+          "prb_avg5": 0.605,
+          "pace_role": "Closer",
+          "p_fund": 0.0577,
+          "p_market": 0.0833,
+          "p_final": 0.0771,
+          "p_place": 0.2334,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.1709,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1141,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0955,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0913,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0812,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_DRAGONGENERATION",
+          "horse_no": 8,
+          "horse_name": "龍騰盛世",
+          "jockey_name": "希威森",
+          "trainer_name": "呂健威",
+          "draw": 8,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.373,
+          "pace_role": "Closer",
+          "p_fund": 0.0562,
+          "p_market": 0.0833,
+          "p_final": 0.0765,
+          "p_place": 0.2317,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1408,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.0832,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0725,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.0715,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.0608,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_PRESIDENTPEGASUS",
+          "horse_no": 12,
+          "horse_name": "總統輝煌",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "沈集成",
+          "draw": 2,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.372,
+          "pace_role": "Stalker",
+          "p_fund": 0.0549,
+          "p_market": 0.0833,
+          "p_final": 0.0761,
+          "p_place": 0.2306,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2086,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.182,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1307,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "cum_dist_60d",
+              "impact": 0.1175,
+              "direction": "pos",
+              "label": "cum_dist_60d"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1137,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_TRINITYTREASURE",
+          "horse_no": 2,
+          "horse_name": "三寶進財",
+          "jockey_name": "艾道拿",
+          "trainer_name": "游達榮",
+          "draw": 10,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.437,
+          "pace_role": "Stalker",
+          "p_fund": 0.0532,
+          "p_market": 0.0833,
+          "p_final": 0.0754,
+          "p_place": 0.2287,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1906,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1473,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1026,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0917,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0873,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_BIGBIGWORLD",
+          "horse_no": 10,
+          "horse_name": "玄宇宙",
+          "jockey_name": "奧璇璧",
+          "trainer_name": "丁冠豪",
+          "draw": 12,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.215,
+          "pace_role": "Stalker",
+          "p_fund": 0.0376,
+          "p_market": 0.0833,
+          "p_final": 0.0688,
+          "p_place": 0.2104,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.4048,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.247,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.17,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1588,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1301,
+              "direction": "neg",
+              "label": "排檔"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R03",
+      "race_date": "2026-12-23",
+      "race_no": 3,
+      "racecourse": "HV",
+      "distance": 2200,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 3",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_VICTORSUPREME",
+          "horse_no": 12,
+          "horse_name": "捷威",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "姚本輝",
+          "draw": 6,
+          "actual_weight": 116.0,
+          "prb_avg5": 0.815,
+          "pace_role": "Stalker",
+          "p_fund": 0.1395,
+          "p_market": 0.0833,
+          "p_final": 0.0972,
+          "p_place": 0.287,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1805,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1647,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1525,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1291,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0978,
+              "direction": "pos",
+              "label": "排檔"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FIVEFORTWO",
+          "horse_no": 2,
+          "horse_name": "好實力",
+          "jockey_name": "紀仁安",
+          "trainer_name": "呂健威",
+          "draw": 1,
+          "actual_weight": 131.0,
+          "prb_avg5": 0.756,
+          "pace_role": "Closer",
+          "p_fund": 0.1226,
+          "p_market": 0.0833,
+          "p_final": 0.094,
+          "p_place": 0.2787,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.4645,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1974,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1747,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1561,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1506,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FLYINGFORTUNE",
+          "horse_no": 9,
+          "horse_name": "財富非凡",
+          "jockey_name": "何澤堯",
+          "trainer_name": "巫偉傑",
+          "draw": 7,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.624,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1129,
+          "p_market": 0.0833,
+          "p_final": 0.092,
+          "p_place": 0.2735,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1195,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0946,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "speed_fig_avg3_delta_mean",
+              "impact": 0.0794,
+              "direction": "pos",
+              "label": "speed_fig_avg3_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0704,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx_z",
+              "impact": 0.0659,
+              "direction": "pos",
+              "label": "early_speed_idx_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LUCKYBALERION",
+          "horse_no": 10,
+          "horse_name": "幸運威龍",
+          "jockey_name": "潘明輝",
+          "trainer_name": "羅富全",
+          "draw": 4,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.815,
+          "pace_role": "Stalker",
+          "p_fund": 0.1098,
+          "p_market": 0.0833,
+          "p_final": 0.0913,
+          "p_place": 0.2716,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1513,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1305,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.127,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1152,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1138,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_ENTHUSIUM",
+          "horse_no": 3,
+          "horse_name": "安帝",
+          "jockey_name": "麥文堅",
+          "trainer_name": "蔡約翰",
+          "draw": 3,
+          "actual_weight": 130.0,
+          "prb_avg5": 0.61,
+          "pace_role": "Closer",
+          "p_fund": 0.1066,
+          "p_market": 0.0833,
+          "p_final": 0.0906,
+          "p_place": 0.2698,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.3195,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.186,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1113,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0973,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.0883,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_THEAUSPICIOUS",
+          "horse_no": 7,
+          "horse_name": "豐辰",
+          "jockey_name": "田泰安",
+          "trainer_name": "徐雨石",
+          "draw": 2,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.363,
+          "pace_role": "Closer",
+          "p_fund": 0.0837,
+          "p_market": 0.0833,
+          "p_final": 0.085,
+          "p_place": 0.2549,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.3386,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1869,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.114,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "future_form_idx",
+              "impact": 0.1056,
+              "direction": "pos",
+              "label": "同場對手再出實力指數"
+            },
+            {
+              "feature": "cum_dist_90d",
+              "impact": 0.0946,
+              "direction": "pos",
+              "label": "cum_dist_90d"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FOREVERFOLKS",
+          "horse_no": 8,
+          "horse_name": "年年友福",
+          "jockey_name": "袁幸堯 (-7)",
+          "trainer_name": "沈集成",
+          "draw": 8,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.504,
+          "pace_role": "Closer",
+          "p_fund": 0.082,
+          "p_market": 0.0833,
+          "p_final": 0.0845,
+          "p_place": 0.2535,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1895,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.1594,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1327,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1088,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.0785,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_POCKETING",
+          "horse_no": 1,
+          "horse_name": "展雄志",
+          "jockey_name": "艾道拿",
+          "trainer_name": "大衛希斯",
+          "draw": 9,
+          "actual_weight": 134.0,
+          "prb_avg5": 0.654,
+          "pace_role": "Closer",
+          "p_fund": 0.0732,
+          "p_market": 0.0833,
+          "p_final": 0.082,
+          "p_place": 0.2468,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2596,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.2318,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "horse_elo",
+              "impact": 0.1205,
+              "direction": "pos",
+              "label": "馬匹動態 Elo 評分"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": -0.0993,
+              "direction": "neg",
+              "label": "早段前速指數"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0892,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_MONDIAL",
+          "horse_no": 6,
+          "horse_name": "驥跑得",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "丁冠豪",
+          "draw": 11,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.284,
+          "pace_role": "Front-runner",
+          "p_fund": 0.05,
+          "p_market": 0.0833,
+          "p_final": 0.0742,
+          "p_place": 0.2254,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.1982,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1866,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.127,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1203,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.108,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GLITTERINGLEGEND",
+          "horse_no": 5,
+          "horse_name": "川河耀駒",
+          "jockey_name": "黃智弘 (-3)",
+          "trainer_name": "方嘉柏",
+          "draw": 12,
+          "actual_weight": 122.0,
+          "prb_avg5": 0.357,
+          "pace_role": "Stalker",
+          "p_fund": 0.0463,
+          "p_market": 0.0833,
+          "p_final": 0.0727,
+          "p_place": 0.2213,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2322,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.112,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1045,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0757,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0575,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SONICLINER",
+          "horse_no": 11,
+          "horse_name": "縱橫天地",
+          "jockey_name": "奧璇璧",
+          "trainer_name": "黎昭昇",
+          "draw": 10,
+          "actual_weight": 116.0,
+          "prb_avg5": 0.292,
+          "pace_role": "Stalker",
+          "p_fund": 0.0427,
+          "p_market": 0.0833,
+          "p_final": 0.0712,
+          "p_place": 0.2171,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.2164,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1666,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1365,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1071,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.0863,
+              "direction": "neg",
+              "label": "排檔"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GALLANTDREAM",
+          "horse_no": 4,
+          "horse_name": "駿夢飛凡",
+          "jockey_name": "希威森",
+          "trainer_name": "游達榮",
+          "draw": 5,
+          "actual_weight": 128.0,
+          "prb_avg5": 0.077,
+          "pace_role": "Stalker",
+          "p_fund": 0.0309,
+          "p_market": 0.0833,
+          "p_final": 0.0653,
+          "p_place": 0.2005,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.4096,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2266,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1863,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.184,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1669,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R04",
+      "race_date": "2026-12-23",
+      "race_no": 4,
+      "racecourse": "HV",
+      "distance": 1200,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 4",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_PRECISIONMIND",
+          "horse_no": 9,
+          "horse_name": "天寶威威",
+          "jockey_name": "巴度",
+          "trainer_name": "徐雨石",
+          "draw": 1,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.533,
+          "pace_role": "Stalker",
+          "p_fund": 0.1687,
+          "p_market": 0.0833,
+          "p_final": 0.10279,
+          "p_place": 0.3015,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.3646,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.2501,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1551,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.154,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0897,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_WUKONGJEWELLERY",
+          "horse_no": 1,
+          "horse_name": "首飾悟空",
+          "jockey_name": "艾道拿",
+          "trainer_name": "蔡約翰",
+          "draw": 4,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.527,
+          "pace_role": "Stalker",
+          "p_fund": 0.12,
+          "p_market": 0.0833,
+          "p_final": 0.093991,
+          "p_place": 0.2788,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "actual_weight_delta",
+              "impact": 0.1585,
+              "direction": "pos",
+              "label": "負磅增減"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1354,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0983,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "future_form_idx_rank_pct",
+              "impact": 0.0914,
+              "direction": "pos",
+              "label": "future_form_idx_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0881,
+              "direction": "pos",
+              "label": "排檔"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_HAPPYBRETHREN",
+          "horse_no": 12,
+          "horse_name": "快樂共濟",
+          "jockey_name": "希威森",
+          "trainer_name": "呂健威",
+          "draw": 9,
+          "actual_weight": 116.0,
+          "prb_avg5": 0.451,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1113,
+          "p_market": 0.0833,
+          "p_final": 0.092091,
+          "p_place": 0.2738,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "early_speed_idx_z",
+              "impact": 0.2335,
+              "direction": "pos",
+              "label": "early_speed_idx_z"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1529,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1152,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": 0.0989,
+              "direction": "pos",
+              "label": "早段前速指數"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0916,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_MRINVINCIBLE",
+          "horse_no": 6,
+          "horse_name": "醒先生",
+          "jockey_name": "麥文堅",
+          "trainer_name": "姚本輝",
+          "draw": 8,
+          "actual_weight": 126.0,
+          "prb_avg5": 0.769,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1061,
+          "p_market": 0.0833,
+          "p_final": 0.090991,
+          "p_place": 0.2709,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.167,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1535,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1262,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1254,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.1092,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_VERBIER",
+          "horse_no": 11,
+          "horse_name": "朗日雪峰",
+          "jockey_name": "田泰安",
+          "trainer_name": "方嘉柏",
+          "draw": 7,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.599,
+          "pace_role": "Stalker",
+          "p_fund": 0.103,
+          "p_market": 0.0833,
+          "p_final": 0.090191,
+          "p_place": 0.2688,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1219,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1172,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1024,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.0873,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0681,
+              "direction": "pos",
+              "label": "排檔"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_HEARTINVINCIBLE",
+          "horse_no": 5,
+          "horse_name": "正本無敵",
+          "jockey_name": "奧爾民",
+          "trainer_name": "丁冠豪",
+          "draw": 2,
+          "actual_weight": 127.0,
+          "prb_avg5": 0.5,
+          "pace_role": "Stalker",
+          "p_fund": 0.0905,
+          "p_market": 0.0833,
+          "p_final": 0.087191,
+          "p_place": 0.2608,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.1712,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.169,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1135,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0523,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0409,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_PARROTBLESSING",
+          "horse_no": 8,
+          "horse_name": "鸚姿威鵡",
+          "jockey_name": "巫顯東 (-2)",
+          "trainer_name": "蘇偉賢",
+          "draw": 6,
+          "actual_weight": 121.0,
+          "prb_avg5": 0.466,
+          "pace_role": "Closer",
+          "p_fund": 0.0846,
+          "p_market": 0.0833,
+          "p_final": 0.085691,
+          "p_place": 0.2568,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1821,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.08,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0726,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": -0.0718,
+              "direction": "neg",
+              "label": "早段前速指數"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.069,
+              "direction": "pos",
+              "label": "排檔"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FINDMYLOVE",
+          "horse_no": 4,
+          "horse_name": "紅愛舍",
+          "jockey_name": "霍宏聲",
+          "trainer_name": "韋達",
+          "draw": 3,
+          "actual_weight": 127.0,
+          "prb_avg5": 0.309,
+          "pace_role": "Closer",
+          "p_fund": 0.0594,
+          "p_market": 0.0833,
+          "p_final": 0.078092,
+          "p_place": 0.2362,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.1482,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1214,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1186,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0995,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0819,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SEACHARIOT",
+          "horse_no": 10,
+          "horse_name": "士登",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "巫偉傑",
+          "draw": 11,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.369,
+          "pace_role": "Stalker",
+          "p_fund": 0.0475,
+          "p_market": 0.0833,
+          "p_final": 0.073593,
+          "p_place": 0.2238,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2896,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1575,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1484,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.074,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": -0.0694,
+              "direction": "neg",
+              "label": "早段前速指數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_VOYAGEHORIZON",
+          "horse_no": 2,
+          "horse_name": "遨遊飛翔",
+          "jockey_name": "何澤堯",
+          "trainer_name": "羅富全",
+          "draw": 10,
+          "actual_weight": 134.0,
+          "prb_avg5": 0.0,
+          "pace_role": "Closer",
+          "p_fund": 0.0408,
+          "p_market": 0.0833,
+          "p_final": 0.070693,
+          "p_place": 0.2158,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.3492,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2634,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.18,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1611,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1369,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LOVEESPRESSO",
+          "horse_no": 3,
+          "horse_name": "戀愛最火",
+          "jockey_name": "金誠剛",
+          "trainer_name": "葉楚航",
+          "draw": 5,
+          "actual_weight": 128.0,
+          "prb_avg5": 0.031,
+          "pace_role": "Stalker",
+          "p_fund": 0.0352,
+          "p_market": 0.0833,
+          "p_final": 0.067993,
+          "p_place": 0.2082,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.26,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.2302,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1964,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1413,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1327,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SASSPHIRE",
+          "horse_no": 7,
+          "horse_name": "睿麗人生",
+          "jockey_name": "黎應揚",
+          "trainer_name": "廖康銘",
+          "draw": 12,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.227,
+          "pace_role": "Closer",
+          "p_fund": 0.0328,
+          "p_market": 0.0833,
+          "p_final": 0.066693,
+          "p_place": 0.2045,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2278,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1662,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1387,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.1109,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.0923,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R05",
+      "race_date": "2026-12-23",
+      "race_no": 5,
+      "racecourse": "HV",
+      "distance": 1650,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 4",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_STORMRUNNER",
+          "horse_no": 6,
+          "horse_name": "步風雷",
+          "jockey_name": "袁幸堯 (-7)",
+          "trainer_name": "伍鵬志",
+          "draw": 4,
+          "actual_weight": 122.0,
+          "prb_avg5": 0.589,
+          "pace_role": "Stalker",
+          "p_fund": 0.1356,
+          "p_market": 0.0833,
+          "p_final": 0.0959,
+          "p_place": 0.2835,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.1821,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1403,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "actual_weight_delta",
+              "impact": 0.125,
+              "direction": "pos",
+              "label": "負磅增減"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0848,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.0717,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_ACE",
+          "horse_no": 1,
+          "horse_name": "部族高手",
+          "jockey_name": "黎應揚",
+          "trainer_name": "廖康銘",
+          "draw": 9,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.743,
+          "pace_role": "Stalker",
+          "p_fund": 0.1199,
+          "p_market": 0.0833,
+          "p_final": 0.0929,
+          "p_place": 0.2757,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1337,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1301,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1222,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1108,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SUPERBKID",
+          "horse_no": 10,
+          "horse_name": "巴閉仔",
+          "jockey_name": "楊明綸",
+          "trainer_name": "徐雨石",
+          "draw": 3,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.377,
+          "pace_role": "Closer",
+          "p_fund": 0.1101,
+          "p_market": 0.0833,
+          "p_final": 0.0908,
+          "p_place": 0.2702,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.3575,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.1977,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1768,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1694,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0862,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SUREJOYFUL",
+          "horse_no": 11,
+          "horse_name": "得意佳作",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "姚本輝",
+          "draw": 12,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.584,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0986,
+          "p_market": 0.0833,
+          "p_final": 0.0882,
+          "p_place": 0.2633,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.4023,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1568,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "actual_weight_delta",
+              "impact": 0.1371,
+              "direction": "pos",
+              "label": "負磅增減"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.1001,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "future_form_idx_z",
+              "impact": -0.0905,
+              "direction": "neg",
+              "label": "future_form_idx_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_POETSREIGN",
+          "horse_no": 12,
+          "horse_name": "文采風流",
+          "jockey_name": "巴度",
+          "trainer_name": "蘇偉賢",
+          "draw": 2,
+          "actual_weight": 116.0,
+          "prb_avg5": 0.404,
+          "pace_role": "Closer",
+          "p_fund": 0.0893,
+          "p_market": 0.0833,
+          "p_final": 0.0859,
+          "p_place": 0.2571,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2284,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.2007,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1871,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.107,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": -0.1045,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_DECISIONLINK",
+          "horse_no": 5,
+          "horse_name": "有情有義",
+          "jockey_name": "麥文堅",
+          "trainer_name": "方嘉柏",
+          "draw": 5,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.622,
+          "pace_role": "Stalker",
+          "p_fund": 0.0871,
+          "p_market": 0.0833,
+          "p_final": 0.0854,
+          "p_place": 0.2558,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "horse_weight_delta",
+              "impact": -0.1731,
+              "direction": "neg",
+              "label": "體重增減"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0974,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0861,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0833,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.0652,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_AMAZINGAWARD",
+          "horse_no": 8,
+          "horse_name": "奮鬥輝煌",
+          "jockey_name": "田泰安",
+          "trainer_name": "游達榮",
+          "draw": 11,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.648,
+          "pace_role": "Front-runner",
+          "p_fund": 0.08,
+          "p_market": 0.0833,
+          "p_final": 0.0835,
+          "p_place": 0.2507,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.389,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1056,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.104,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0985,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0765,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GENERALREDWOOD",
+          "horse_no": 3,
+          "horse_name": "上浦福旺",
+          "jockey_name": "黃智弘 (-3)",
+          "trainer_name": "沈集成",
+          "draw": 8,
+          "actual_weight": 132.0,
+          "prb_avg5": 0.473,
+          "pace_role": "Stalker",
+          "p_fund": 0.0667,
+          "p_market": 0.0833,
+          "p_final": 0.0795,
+          "p_place": 0.2399,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.175,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1513,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1213,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0985,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "horse_elo",
+              "impact": 0.0904,
+              "direction": "pos",
+              "label": "馬匹動態 Elo 評分"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_CALLMETOPSEED",
+          "horse_no": 2,
+          "horse_name": "傲視同群",
+          "jockey_name": "奧爾民",
+          "trainer_name": "文家良",
+          "draw": 1,
+          "actual_weight": 133.0,
+          "prb_avg5": 0.244,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0649,
+          "p_market": 0.0833,
+          "p_final": 0.079,
+          "p_place": 0.2385,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.26,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1875,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1766,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1575,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1157,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FLYINGAMANI",
+          "horse_no": 9,
+          "horse_name": "威力非凡",
+          "jockey_name": "潘明輝",
+          "trainer_name": "賀賢",
+          "draw": 7,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.38,
+          "pace_role": "Closer",
+          "p_fund": 0.0615,
+          "p_market": 0.0833,
+          "p_final": 0.0779,
+          "p_place": 0.2355,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1947,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0951,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.0829,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "early_speed_idx_z",
+              "impact": -0.0553,
+              "direction": "neg",
+              "label": "early_speed_idx_z"
+            },
+            {
+              "feature": "cum_dist_60d",
+              "impact": 0.0536,
+              "direction": "pos",
+              "label": "cum_dist_60d"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_VIGORFLY",
+          "horse_no": 7,
+          "horse_name": "銳逸",
+          "jockey_name": "班德禮",
+          "trainer_name": "大衛希斯",
+          "draw": 6,
+          "actual_weight": 122.0,
+          "prb_avg5": 0.227,
+          "pace_role": "Closer",
+          "p_fund": 0.0534,
+          "p_market": 0.0833,
+          "p_final": 0.075,
+          "p_place": 0.2275,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.2653,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1843,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1231,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.123,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1081,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_WITHOUTRHYME",
+          "horse_no": 4,
+          "horse_name": "御登",
+          "jockey_name": "鍾易禮 (-2)",
+          "trainer_name": "告東尼",
+          "draw": 10,
+          "actual_weight": 125.0,
+          "prb_avg5": 0.036,
+          "pace_role": "Closer",
+          "p_fund": 0.0329,
+          "p_market": 0.0833,
+          "p_final": 0.066,
+          "p_place": 0.2024,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.4026,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.3561,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.2004,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.1993,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1348,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R06",
+      "race_date": "2026-12-23",
+      "race_no": 6,
+      "racecourse": "HV",
+      "distance": 1200,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 4",
+      "going": "好地",
+      "projected_tempo": "Fast",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_JOKERORBIT",
+          "horse_no": 3,
+          "horse_name": "莊家班",
+          "jockey_name": "麥文堅",
+          "trainer_name": "沈集成",
+          "draw": 3,
+          "actual_weight": 130.0,
+          "prb_avg5": 0.688,
+          "pace_role": "Stalker",
+          "p_fund": 0.128,
+          "p_market": 0.0833,
+          "p_final": 0.0945,
+          "p_place": 0.2799,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2597,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1422,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1107,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1053,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0954,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_IRONSECURITY",
+          "horse_no": 8,
+          "horse_name": "鋼鐵安防",
+          "jockey_name": "楊明綸",
+          "trainer_name": "徐雨石",
+          "draw": 4,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.494,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1204,
+          "p_market": 0.0833,
+          "p_final": 0.093,
+          "p_place": 0.2759,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.2346,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1845,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1549,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1159,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0866,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_COMETRADIANCE",
+          "horse_no": 10,
+          "horse_name": "燊輝之星",
+          "jockey_name": "鍾易禮 (-2)",
+          "trainer_name": "告東尼",
+          "draw": 8,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.604,
+          "pace_role": "Stalker",
+          "p_fund": 0.0978,
+          "p_market": 0.0833,
+          "p_final": 0.088,
+          "p_place": 0.2627,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.1694,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1175,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1152,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.0674,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0609,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_RIDINGHIGH",
+          "horse_no": 11,
+          "horse_name": "同喜",
+          "jockey_name": "田泰安",
+          "trainer_name": "韋達",
+          "draw": 9,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.534,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0976,
+          "p_market": 0.0833,
+          "p_final": 0.0879,
+          "p_place": 0.2625,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2616,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1043,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1037,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0989,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": 0.0784,
+              "direction": "pos",
+              "label": "早段前速指數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_STANLEYEXPRESS",
+          "horse_no": 5,
+          "horse_name": "勝於藍",
+          "jockey_name": "艾道拿",
+          "trainer_name": "游達榮",
+          "draw": 1,
+          "actual_weight": 126.0,
+          "prb_avg5": 0.448,
+          "pace_role": "Stalker",
+          "p_fund": 0.0907,
+          "p_market": 0.0833,
+          "p_final": 0.0862,
+          "p_place": 0.2579,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2716,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.2033,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.184,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0789,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0685,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_WARRIORSDREAM",
+          "horse_no": 9,
+          "horse_name": "奇異歡星",
+          "jockey_name": "紀仁安",
+          "trainer_name": "方嘉柏",
+          "draw": 6,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.52,
+          "pace_role": "Stalker",
+          "p_fund": 0.0903,
+          "p_market": 0.0833,
+          "p_final": 0.0862,
+          "p_place": 0.2579,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1983,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1317,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1018,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "layoff_days",
+              "impact": 0.0685,
+              "direction": "pos",
+              "label": "休戰日數"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.0642,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SAMETOYOU",
+          "horse_no": 7,
+          "horse_name": "有你有我",
+          "jockey_name": "巴度",
+          "trainer_name": "廖康銘",
+          "draw": 7,
+          "actual_weight": 124.0,
+          "prb_avg5": 0.713,
+          "pace_role": "Stalker",
+          "p_fund": 0.0856,
+          "p_market": 0.0833,
+          "p_final": 0.0849,
+          "p_place": 0.2545,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1577,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.096,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.0918,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0791,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0766,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_INCREDIBLEMOMENT",
+          "horse_no": 1,
+          "horse_name": "非凡時刻",
+          "jockey_name": "袁幸堯 (-7)",
+          "trainer_name": "伍鵬志",
+          "draw": 10,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.709,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0775,
+          "p_market": 0.0833,
+          "p_final": 0.0828,
+          "p_place": 0.2488,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2158,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.1715,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1339,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1054,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0974,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_TOURBILLONGOLFER",
+          "horse_no": 6,
+          "horse_name": "飛輪霸",
+          "jockey_name": "希威森",
+          "trainer_name": "姚本輝",
+          "draw": 11,
+          "actual_weight": 125.0,
+          "prb_avg5": 0.493,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0658,
+          "p_market": 0.0833,
+          "p_final": 0.0793,
+          "p_place": 0.2393,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.3142,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1453,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1296,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "future_form_idx_z",
+              "impact": -0.0506,
+              "direction": "neg",
+              "label": "future_form_idx_z"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": 0.0473,
+              "direction": "pos",
+              "label": "future_form_idx_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_KINGMILES",
+          "horse_no": 2,
+          "horse_name": "安康萬里",
+          "jockey_name": "霍宏聲",
+          "trainer_name": "呂健威",
+          "draw": 5,
+          "actual_weight": 134.0,
+          "prb_avg5": 0.436,
+          "pace_role": "Stalker",
+          "p_fund": 0.0631,
+          "p_market": 0.0833,
+          "p_final": 0.0784,
+          "p_place": 0.2369,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.155,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1476,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1113,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0776,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": -0.0624,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_DAILYFUN",
+          "horse_no": 12,
+          "horse_name": "共同享樂",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "羅富全",
+          "draw": 12,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.308,
+          "pace_role": "Stalker",
+          "p_fund": 0.0554,
+          "p_market": 0.0833,
+          "p_final": 0.0757,
+          "p_place": 0.2295,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2512,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1779,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1538,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.0975,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0804,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_ROCKYOURDREAM",
+          "horse_no": 4,
+          "horse_name": "逐夢想",
+          "jockey_name": "奧爾民",
+          "trainer_name": "桂福特",
+          "draw": 2,
+          "actual_weight": 128.0,
+          "prb_avg5": 0.0,
+          "pace_role": "Closer",
+          "p_fund": 0.0277,
+          "p_market": 0.0833,
+          "p_final": 0.0631,
+          "p_place": 0.1942,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.4776,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.2963,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2358,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.2248,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1868,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R07",
+      "race_date": "2026-12-23",
+      "race_no": 7,
+      "racecourse": "HV",
+      "distance": 1200,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 3",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_MEOWTH",
+          "horse_no": 8,
+          "horse_name": "喵喵怪",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "巫偉傑",
+          "draw": 1,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.8,
+          "pace_role": "Front-runner",
+          "p_fund": 0.2177,
+          "p_market": 0.0833,
+          "p_final": 0.110589,
+          "p_place": 0.3212,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.4506,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.2784,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.2478,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1691,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1499,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_VIRTUSGLORY",
+          "horse_no": 10,
+          "horse_name": "明德輝煌",
+          "jockey_name": "袁幸堯 (-7)",
+          "trainer_name": "姚本輝",
+          "draw": 7,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.913,
+          "pace_role": "Stalker",
+          "p_fund": 0.1429,
+          "p_market": 0.0833,
+          "p_final": 0.09899,
+          "p_place": 0.2919,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1775,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.166,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1044,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.1044,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "prb_avg5",
+              "impact": 0.0987,
+              "direction": "pos",
+              "label": "近5仗擊敗對手比例 (PRB)"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LIVEWIRE",
+          "horse_no": 7,
+          "horse_name": "烈焰光芒",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "韋達",
+          "draw": 4,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.798,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1047,
+          "p_market": 0.0833,
+          "p_final": 0.091191,
+          "p_place": 0.2715,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1471,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0838,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0834,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.0824,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0799,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_AESTHETICAURA",
+          "horse_no": 6,
+          "horse_name": "唯美動人",
+          "jockey_name": "潘明輝",
+          "trainer_name": "蔡約翰",
+          "draw": 2,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.5,
+          "pace_role": "Stalker",
+          "p_fund": 0.0874,
+          "p_market": 0.0833,
+          "p_final": 0.086991,
+          "p_place": 0.2604,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.1742,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1355,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0998,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.083,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.0636,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_CONGHUAGALAXY",
+          "horse_no": 11,
+          "horse_name": "從化之星",
+          "jockey_name": "田泰安",
+          "trainer_name": "桂福特",
+          "draw": 12,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.558,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0874,
+          "p_market": 0.0833,
+          "p_final": 0.086991,
+          "p_place": 0.2604,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2246,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0954,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0878,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.067,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": 0.0502,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_KYRUSDRAGON",
+          "horse_no": 4,
+          "horse_name": "家樂龍駒",
+          "jockey_name": "黃寶妮 (-7)",
+          "trainer_name": "賀賢",
+          "draw": 5,
+          "actual_weight": 122.0,
+          "prb_avg5": 0.477,
+          "pace_role": "Closer",
+          "p_fund": 0.0712,
+          "p_market": 0.0833,
+          "p_final": 0.082392,
+          "p_place": 0.248,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1816,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": -0.0724,
+              "direction": "neg",
+              "label": "早段前速指數"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0627,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.059,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": -0.0511,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_DAZZLINGBLUE",
+          "horse_no": 2,
+          "horse_name": "藍美驕陽",
+          "jockey_name": "艾道拿",
+          "trainer_name": "伍鵬志",
+          "draw": 8,
+          "actual_weight": 128.0,
+          "prb_avg5": 0.5,
+          "pace_role": "Stalker",
+          "p_fund": 0.0603,
+          "p_market": 0.0833,
+          "p_final": 0.078892,
+          "p_place": 0.2385,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1302,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.107,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.1008,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.0819,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0808,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_SYMBOLOFSTRENGTH",
+          "horse_no": 3,
+          "horse_name": "乘數表",
+          "jockey_name": "麥文堅",
+          "trainer_name": "羅富全",
+          "draw": 9,
+          "actual_weight": 124.0,
+          "prb_avg5": 0.475,
+          "pace_role": "Stalker",
+          "p_fund": 0.0575,
+          "p_market": 0.0833,
+          "p_final": 0.077892,
+          "p_place": 0.2358,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1668,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.0616,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0435,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.038,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.0359,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_NORTHERNFIREBALL",
+          "horse_no": 9,
+          "horse_name": "北地烈馬",
+          "jockey_name": "鍾易禮 (-2)",
+          "trainer_name": "葉楚航",
+          "draw": 10,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.164,
+          "pace_role": "Front-runner",
+          "p_fund": 0.053,
+          "p_market": 0.0833,
+          "p_final": 0.076192,
+          "p_place": 0.2311,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2542,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.2488,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1992,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1328,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": 0.1211,
+              "direction": "pos",
+              "label": "早段前速指數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_JUBILANTWINNER",
+          "horse_no": 5,
+          "horse_name": "快活英雄",
+          "jockey_name": "紀仁安",
+          "trainer_name": "黎昭昇",
+          "draw": 11,
+          "actual_weight": 121.0,
+          "prb_avg5": 0.418,
+          "pace_role": "Stalker",
+          "p_fund": 0.0503,
+          "p_market": 0.0833,
+          "p_final": 0.075192,
+          "p_place": 0.2284,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.3079,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.094,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0746,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.0719,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0705,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_TURBOGRANNY",
+          "horse_no": 12,
+          "horse_name": "高速婆婆",
+          "jockey_name": "奧璇璧",
+          "trainer_name": "方嘉柏",
+          "draw": 3,
+          "actual_weight": 117.0,
+          "prb_avg5": 0.213,
+          "pace_role": "Closer",
+          "p_fund": 0.0406,
+          "p_market": 0.0833,
+          "p_final": 0.070993,
+          "p_place": 0.2167,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2807,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.2695,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.2522,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.2296,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.2021,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_BRAVESTAR",
+          "horse_no": 1,
+          "horse_name": "勇敢巨星",
+          "jockey_name": "何澤堯",
+          "trainer_name": "呂健威",
+          "draw": 6,
+          "actual_weight": 132.0,
+          "prb_avg5": 0.113,
+          "pace_role": "Closer",
+          "p_fund": 0.0268,
+          "p_market": 0.0833,
+          "p_final": 0.063694,
+          "p_place": 0.1961,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.346,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.3052,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1899,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1689,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1583,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R08",
+      "race_date": "2026-12-23",
+      "race_no": 8,
+      "racecourse": "HV",
+      "distance": 1200,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 3",
+      "going": "好地",
+      "projected_tempo": "Honest",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_LUCRATIVEEIGHT",
+          "horse_no": 4,
+          "horse_name": "利高八斗",
+          "jockey_name": "紀仁安",
+          "trainer_name": "姚本輝",
+          "draw": 3,
+          "actual_weight": 122.0,
+          "prb_avg5": 0.825,
+          "pace_role": "Front-runner",
+          "p_fund": 0.1881,
+          "p_market": 0.0833,
+          "p_final": 0.105111,
+          "p_place": 0.3072,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2409,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1761,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1557,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1549,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1419,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_TOGETHERWEVALUE",
+          "horse_no": 12,
+          "horse_name": "價值傳承",
+          "jockey_name": "田泰安",
+          "trainer_name": "葉楚航",
+          "draw": 10,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.56,
+          "pace_role": "Stalker",
+          "p_fund": 0.0957,
+          "p_market": 0.0833,
+          "p_final": 0.087909,
+          "p_place": 0.2626,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.1899,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1331,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0681,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": -0.0678,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0569,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_FORTUNEBONUS",
+          "horse_no": 8,
+          "horse_name": "運來至寶",
+          "jockey_name": "鍾易禮 (-2)",
+          "trainer_name": "蘇偉賢",
+          "draw": 4,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.5,
+          "pace_role": "Stalker",
+          "p_fund": 0.088,
+          "p_market": 0.0833,
+          "p_final": 0.086009,
+          "p_place": 0.2575,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1595,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.1106,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1031,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.0657,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0588,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_NOVATREE",
+          "horse_no": 10,
+          "horse_name": "大樹萃星",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "桂福特",
+          "draw": 8,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.5,
+          "pace_role": "Stalker",
+          "p_fund": 0.086,
+          "p_market": 0.0833,
+          "p_final": 0.085509,
+          "p_place": 0.2562,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1263,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.0862,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.073,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.0618,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0552,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LEADINGAGILITY",
+          "horse_no": 1,
+          "horse_name": "驕陽雄心",
+          "jockey_name": "黎應揚",
+          "trainer_name": "沈集成",
+          "draw": 12,
+          "actual_weight": 132.0,
+          "prb_avg5": 0.836,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0799,
+          "p_market": 0.0833,
+          "p_final": 0.083908,
+          "p_place": 0.2519,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2486,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1375,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.136,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1318,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1291,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_GREATERBAE",
+          "horse_no": 2,
+          "horse_name": "粵港資駒",
+          "jockey_name": "霍宏聲",
+          "trainer_name": "游達榮",
+          "draw": 1,
+          "actual_weight": 127.0,
+          "prb_avg5": 0.629,
+          "pace_role": "Closer",
+          "p_fund": 0.0802,
+          "p_market": 0.0833,
+          "p_final": 0.083908,
+          "p_place": 0.2519,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.2673,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.2314,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.0815,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.0753,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.0566,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_ROYALBLITZ",
+          "horse_no": 7,
+          "horse_name": "電光高昇",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "韋達",
+          "draw": 6,
+          "actual_weight": 121.0,
+          "prb_avg5": 0.4,
+          "pace_role": "Stalker",
+          "p_fund": 0.0792,
+          "p_market": 0.0833,
+          "p_final": 0.083708,
+          "p_place": 0.2514,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1615,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1589,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0826,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": 0.0642,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.061,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_MASKWARRIOR",
+          "horse_no": 9,
+          "horse_name": "假面勇士",
+          "jockey_name": "巴度",
+          "trainer_name": "甘敏斯",
+          "draw": 9,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.676,
+          "pace_role": "Front-runner",
+          "p_fund": 0.0784,
+          "p_market": 0.0833,
+          "p_final": 0.083408,
+          "p_place": 0.2505,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.1716,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.081,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.0723,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.063,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0552,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_HAPPYYOUMZAIN",
+          "horse_no": 6,
+          "horse_name": "賀長勝",
+          "jockey_name": "潘明輝",
+          "trainer_name": "賀賢",
+          "draw": 2,
+          "actual_weight": 121.0,
+          "prb_avg5": 0.489,
+          "pace_role": "Closer",
+          "p_fund": 0.078,
+          "p_market": 0.0833,
+          "p_final": 0.083308,
+          "p_place": 0.2503,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.3232,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1958,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.1453,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "future_form_idx",
+              "impact": 0.0942,
+              "direction": "pos",
+              "label": "同場對手再出實力指數"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": -0.0694,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_DYNAMICGOLF",
+          "horse_no": 5,
+          "horse_name": "活力高球",
+          "jockey_name": "班德禮",
+          "trainer_name": "羅富全",
+          "draw": 7,
+          "actual_weight": 121.0,
+          "prb_avg5": 0.364,
+          "pace_role": "Stalker",
+          "p_fund": 0.0761,
+          "p_market": 0.0833,
+          "p_final": 0.082808,
+          "p_place": 0.2489,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1542,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1146,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1015,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.0998,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "layoff_days",
+              "impact": 0.0648,
+              "direction": "pos",
+              "label": "休戰日數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_HARHARPOWER",
+          "horse_no": 3,
+          "horse_name": "武明",
+          "jockey_name": "何澤堯",
+          "trainer_name": "伍鵬志",
+          "draw": 5,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.227,
+          "pace_role": "Stalker",
+          "p_fund": 0.0433,
+          "p_market": 0.0833,
+          "p_final": 0.071307,
+          "p_place": 0.2174,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.3436,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.2083,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.164,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1421,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1027,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LEGENDREDHARE",
+          "horse_no": 11,
+          "horse_name": "名駿極兔",
+          "jockey_name": "黃寶妮 (-7)",
+          "trainer_name": "告東尼",
+          "draw": 11,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.115,
+          "pace_role": "Stalker",
+          "p_fund": 0.0272,
+          "p_market": 0.0833,
+          "p_final": 0.063106,
+          "p_place": 0.1942,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.382,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2148,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.164,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1591,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1523,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "race_id": "2026-12-23_HV_R09",
+      "race_date": "2026-12-23",
+      "race_no": 9,
+      "racecourse": "HV",
+      "distance": 1650,
+      "surface": "Turf",
+      "rail_config": "C+3",
+      "race_class": "Class 2",
+      "going": "好地",
+      "projected_tempo": "Slow",
+      "weather": {
+        "temp_c": 15.0,
+        "humidity_pct": 62.0,
+        "rainfall_mm": 0.0
+      },
+      "updated_at_utc": "2026-12-21T09:25:11Z",
+      "bias": {
+        "surface": "Turf",
+        "completed_surface_races": 0,
+        "prior_weight": 1.0,
+        "speed_variant_z": 0.0,
+        "rail_bias_z": 0.0,
+        "pace_style_bias_z": 0.0,
+        "going_effective": "好地"
+      },
+      "runners": [
+        {
+          "horse_id": "UNK_POPECODY",
+          "horse_no": 5,
+          "horse_name": "幸運派彩",
+          "jockey_name": "巴度",
+          "trainer_name": "徐雨石",
+          "draw": 1,
+          "actual_weight": 125.0,
+          "prb_avg5": 0.891,
+          "pace_role": "Closer",
+          "p_fund": 0.1612,
+          "p_market": 0.0833,
+          "p_final": 0.10091,
+          "p_place": 0.2965,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.3758,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1924,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1728,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1698,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1543,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_PRESTIGEGOOD",
+          "horse_no": 12,
+          "horse_name": "盈好威楓",
+          "jockey_name": "紀仁安",
+          "trainer_name": "姚本輝",
+          "draw": 3,
+          "actual_weight": 118.0,
+          "prb_avg5": 0.846,
+          "pace_role": "Stalker",
+          "p_fund": 0.1177,
+          "p_market": 0.0833,
+          "p_final": 0.092909,
+          "p_place": 0.2758,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.1694,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1638,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1447,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "future_form_idx_delta_mean",
+              "impact": -0.1234,
+              "direction": "neg",
+              "label": "future_form_idx_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_z",
+              "impact": 0.1141,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_z"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LUCKYSAMGOR",
+          "horse_no": 7,
+          "horse_name": "一生好彩",
+          "jockey_name": "潘明輝",
+          "trainer_name": "廖康銘",
+          "draw": 4,
+          "actual_weight": 123.0,
+          "prb_avg5": 0.751,
+          "pace_role": "Closer",
+          "p_fund": 0.1154,
+          "p_market": 0.0833,
+          "p_final": 0.092409,
+          "p_place": 0.2745,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.1359,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1278,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": 0.1205,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "horse_elo_delta_mean",
+              "impact": 0.0833,
+              "direction": "pos",
+              "label": "horse_elo_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": 0.073,
+              "direction": "pos",
+              "label": "場地途程貝葉斯適應度"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_TARGETAUDIENCE",
+          "horse_no": 9,
+          "horse_name": "觀眾之力",
+          "jockey_name": "奧璇璧",
+          "trainer_name": "方嘉柏",
+          "draw": 7,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.725,
+          "pace_role": "Stalker",
+          "p_fund": 0.0976,
+          "p_market": 0.0833,
+          "p_final": 0.088409,
+          "p_place": 0.2639,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1416,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "future_form_idx",
+              "impact": -0.0801,
+              "direction": "neg",
+              "label": "同場對手再出實力指數"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0791,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "bounce_risk",
+              "impact": 0.0745,
+              "direction": "pos",
+              "label": "高峯後回氣風險"
+            },
+            {
+              "feature": "prb_avg5",
+              "impact": -0.0683,
+              "direction": "neg",
+              "label": "近5仗擊敗對手比例 (PRB)"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_PACKINGANGEL",
+          "horse_no": 2,
+          "horse_name": "包裝福星",
+          "jockey_name": "班德禮",
+          "trainer_name": "呂健威",
+          "draw": 5,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.642,
+          "pace_role": "Stalker",
+          "p_fund": 0.092,
+          "p_market": 0.0833,
+          "p_final": 0.087109,
+          "p_place": 0.2605,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1346,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.0985,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0751,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "future_form_idx",
+              "impact": -0.0716,
+              "direction": "neg",
+              "label": "同場對手再出實力指數"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": 0.0661,
+              "direction": "pos",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_HELENEFEELING",
+          "horse_no": 1,
+          "horse_name": "喜蓮勇感",
+          "jockey_name": "黃智弘 (-3)",
+          "trainer_name": "沈集成",
+          "draw": 9,
+          "actual_weight": 135.0,
+          "prb_avg5": 0.48,
+          "pace_role": "Stalker",
+          "p_fund": 0.0866,
+          "p_market": 0.0833,
+          "p_final": 0.085709,
+          "p_place": 0.2567,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.1351,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "draw",
+              "impact": -0.1232,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": 0.1097,
+              "direction": "pos",
+              "label": "weight_to_bw_ratio_delta_mean"
+            },
+            {
+              "feature": "layoff_days",
+              "impact": 0.0749,
+              "direction": "pos",
+              "label": "休戰日數"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0732,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_BRAVEMARCH",
+          "horse_no": 6,
+          "horse_name": "時時勇進",
+          "jockey_name": "田泰安",
+          "trainer_name": "告東尼",
+          "draw": 2,
+          "actual_weight": 124.0,
+          "prb_avg5": 0.5,
+          "pace_role": "Stalker",
+          "p_fund": 0.0735,
+          "p_market": 0.0833,
+          "p_final": 0.082108,
+          "p_place": 0.247,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": 0.212,
+              "direction": "pos",
+              "label": "排檔"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.1759,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_rank_pct",
+              "impact": -0.1671,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": 0.1426,
+              "direction": "pos",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.1234,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_REGALGEM",
+          "horse_no": 11,
+          "horse_name": "至尊瑰寶",
+          "jockey_name": "杜苑欣",
+          "trainer_name": "羅富全",
+          "draw": 11,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.498,
+          "pace_role": "Stalker",
+          "p_fund": 0.0643,
+          "p_market": 0.0833,
+          "p_final": 0.079208,
+          "p_place": 0.2392,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.2184,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1809,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.0859,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.0743,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.0679,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_BEAUTYALLIANCE",
+          "horse_no": 8,
+          "horse_name": "一起美麗",
+          "jockey_name": "蔡明紹",
+          "trainer_name": "蔡約翰",
+          "draw": 8,
+          "actual_weight": 120.0,
+          "prb_avg5": 0.366,
+          "pace_role": "Stalker",
+          "p_fund": 0.0563,
+          "p_market": 0.0833,
+          "p_final": 0.076508,
+          "p_place": 0.2318,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.2271,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1656,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1341,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": 0.1266,
+              "direction": "pos",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.0854,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_LEZONDA",
+          "horse_no": 4,
+          "horse_name": "極光之子",
+          "jockey_name": "麥文堅",
+          "trainer_name": "伍鵬志",
+          "draw": 12,
+          "actual_weight": 128.0,
+          "prb_avg5": 0.779,
+          "pace_role": "Closer",
+          "p_fund": 0.054,
+          "p_market": 0.0833,
+          "p_final": 0.075608,
+          "p_place": 0.2293,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "draw",
+              "impact": -0.3607,
+              "direction": "neg",
+              "label": "排檔"
+            },
+            {
+              "feature": "career_runs_prior",
+              "impact": -0.1152,
+              "direction": "neg",
+              "label": "career_runs_prior"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": 0.0902,
+              "direction": "pos",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "speed_fig_avg3_rank_pct",
+              "impact": -0.0798,
+              "direction": "neg",
+              "label": "speed_fig_avg3_rank_pct"
+            },
+            {
+              "feature": "weight_to_bw_ratio_delta_mean",
+              "impact": -0.0764,
+              "direction": "neg",
+              "label": "weight_to_bw_ratio_delta_mean"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_TALENTSAMBITION",
+          "horse_no": 3,
+          "horse_name": "精英雄心",
+          "jockey_name": "黎應揚",
+          "trainer_name": "廖康銘",
+          "draw": 6,
+          "actual_weight": 130.0,
+          "prb_avg5": 0.478,
+          "pace_role": "Closer",
+          "p_fund": 0.0532,
+          "p_market": 0.0833,
+          "p_final": 0.075308,
+          "p_place": 0.2285,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.1948,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_rank_pct",
+              "impact": -0.1207,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_rank_pct"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.0703,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.066,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "early_speed_idx",
+              "impact": -0.0627,
+              "direction": "neg",
+              "label": "早段前速指數"
+            }
+          ]
+        },
+        {
+          "horse_id": "UNK_NAUTICALFORCE",
+          "horse_no": 10,
+          "horse_name": "海上大軍",
+          "jockey_name": "楊明綸",
+          "trainer_name": "蔡約翰",
+          "draw": 10,
+          "actual_weight": 119.0,
+          "prb_avg5": 0.214,
+          "pace_role": "Closer",
+          "p_fund": 0.0284,
+          "p_market": 0.0833,
+          "p_final": 0.063806,
+          "p_place": 0.1962,
+          "win_odds": 0.0,
+          "odds_history": [],
+          "odds_momentum_total": 0.0,
+          "ev_win": 0.0,
+          "kelly_fraction": 0.0,
+          "scratched_flag": 0,
+          "shap_top": [
+            {
+              "feature": "prb_avg5_rank_pct",
+              "impact": -0.3816,
+              "direction": "neg",
+              "label": "prb_avg5_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb_delta_mean",
+              "impact": -0.2911,
+              "direction": "neg",
+              "label": "affinity_bayesian_prb_delta_mean"
+            },
+            {
+              "feature": "early_speed_idx_rank_pct",
+              "impact": -0.2036,
+              "direction": "neg",
+              "label": "early_speed_idx_rank_pct"
+            },
+            {
+              "feature": "affinity_bayesian_prb",
+              "impact": -0.1924,
+              "direction": "neg",
+              "label": "場地途程貝葉斯適應度"
+            },
+            {
+              "feature": "prb_avg5_delta_mean",
+              "impact": -0.1907,
+              "direction": "neg",
+              "label": "prb_avg5_delta_mean"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
