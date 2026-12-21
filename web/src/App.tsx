@@ -119,12 +119,61 @@ export function App() {
     }
   }, [rawBase]);
 
+  const loadMeetingsIndex = useCallback(async () => {
+    try {
+      const urls = [
+        "/data/live/meetings_index.json",
+        ...(rawBase ? [`${rawBase}/meetings_index.json`] : []),
+      ];
+      for (const url of urls) {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) continue;
+        const ct = res.headers.get("content-type") || "";
+        if (!ct.includes("json")) continue;
+        const idx = (await res.json()) as { dates?: string[] };
+        if (!Array.isArray(idx?.dates) || idx.dates.length === 0) continue;
+
+        const fetched: Record<string, LiveMeetingPayload> = {};
+        await Promise.all(
+          idx.dates.slice(0, 12).map(async (d) => {
+            const pUrl = url.replace("meetings_index.json", `predictions_${d}.json`);
+            try {
+              const pr = await fetch(pUrl, { cache: "no-store" });
+              if (!pr.ok) return;
+              const pct = pr.headers.get("content-type") || "";
+              if (!pct.includes("json")) return;
+              const parsed = parseMeetingJson(await pr.json());
+              if (parsed && parsed.races.length > 0) {
+                fetched[parsed.race_date] = parsed;
+              }
+            } catch {
+              // Skip unreadable individual archive
+            }
+          })
+        );
+        if (Object.keys(fetched).length > 0) {
+          setMeetingsByDate((prev) => ({ ...prev, ...fetched }));
+          const newestDate = Object.keys(fetched).sort().reverse()[0];
+          setSelectedDate((prev) => (fetched[prev] ? prev : newestDate));
+          setIsLiveData(true);
+          return;
+        }
+      }
+    } catch {
+      // Fall back to predictions_live.json discovery
+    }
+  }, [rawBase]);
+
+  useEffect(() => {
+    loadMeetingsIndex();
+    loadBacktest();
+  }, [loadMeetingsIndex, loadBacktest]);
+
   useEffect(() => {
     loadForDate(selectedDate, false, true);
-    loadBacktest();
     const timer = window.setInterval(() => loadForDate(selectedDate, false, false), 60_000);
     return () => window.clearInterval(timer);
-  }, [selectedDate, loadForDate, loadBacktest]);
+  }, [selectedDate, loadForDate]);
 
   const availableDates = useMemo(
     () => Object.keys(meetingsByDate).sort(),

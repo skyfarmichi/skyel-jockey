@@ -437,8 +437,35 @@ def predict_meeting(
         "races": race_cards,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    logger.info("Exported %d predicted race(s) for %s to %s", len(race_cards), target_date, output_path)
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    # 1) Save latest alias for backward compatibility
+    output_path.write_text(serialized, encoding="utf-8")
+    # 2) Save per-date archive so running another date never wipes previous meetings
+    dated_path = output_path.parent / f"predictions_{target_date}.json"
+    dated_path.write_text(serialized, encoding="utf-8")
+    # 3) Maintain meetings_index.json listing every available predicted date
+    index_path = output_path.parent / "meetings_index.json"
+    existing_dates: set[str] = set()
+    if index_path.exists():
+        try:
+            old_idx = json.loads(index_path.read_text(encoding="utf-8"))
+            existing_dates.update(str(d) for d in old_idx.get("dates", []))
+        except Exception:
+            pass
+    for p in output_path.parent.glob("predictions_????-??-??.json"):
+        existing_dates.add(p.stem.replace("predictions_", ""))
+    existing_dates.add(target_date)
+    index_path.write_text(
+        json.dumps({"dates": sorted(existing_dates, reverse=True), "updated_at_utc": ts_utc}, indent=2),
+        encoding="utf-8",
+    )
+    logger.info(
+        "Exported %d predicted race(s) for %s to %s & %s",
+        len(race_cards),
+        target_date,
+        output_path,
+        dated_path,
+    )
     return payload
 
 
